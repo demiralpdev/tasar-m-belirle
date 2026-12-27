@@ -147,14 +147,14 @@
 .h-etiket { font: 600 23px var(--font-sans); fill: var(--murekkep); stroke: var(--yuzey); stroke-width: 6px; paint-order: stroke; }
 
 /* ---- Çapraz şeritler ---- */
-.seritler { position: relative; height: 9.5rem; margin-top: 0.75rem; overflow: hidden; }
-.serit { position: absolute; top: 3.1rem; left: -8%; width: 116%; overflow: hidden; padding: 0.45rem 0; font-family: var(--font-baslik); font-size: 1.6rem; font-weight: 800; }
-.serit-ust { rotate: -5deg; background: #17161a; color: #e8d3a6; --makas-mil: #17161a; }
-.serit-alt { rotate: 5deg; background: var(--altin-acik); color: #17161a; }
+.seritler { position: relative; height: 7rem; margin-top: 0.5rem; overflow: hidden; }
+.serit { position: absolute; top: 2.3rem; left: -8%; width: 116%; display: flex; justify-content: center; gap: 1rem; padding: 0.35rem 0; font-family: var(--font-baslik); font-size: 1.35rem; font-weight: 800; }
+.serit-ust { rotate: -4deg; background: #17161a; color: #e8d3a6; --makas-mil: #17161a; }
+.serit-alt { rotate: 4deg; background: var(--altin-acik); color: #17161a; }
 .dark .serit-ust { background: #222226; }
 
 /* ---- Masadaki baskılar ---- */
-.baski { padding: 0.4rem 0.4rem 1.4rem; background: var(--yuzey); box-shadow: 0 0 0 1px var(--cizgi), 0 16px 28px -16px rgb(0 0 0 / 0.45); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.baski { padding: 0.3rem 0.3rem 0.9rem; background: var(--yuzey); box-shadow: 0 0 0 1px var(--cizgi), 0 16px 28px -16px rgb(0 0 0 / 0.45); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
 @media (prefers-reduced-motion: reduce) {
   .baski { transition: none; }
 }
