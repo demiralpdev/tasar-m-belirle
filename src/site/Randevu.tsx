@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent, type ReactNode } from "react"
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import ButtonBase from "@mui/material/ButtonBase"
 import { Check, Droplets, MessageCircle, Scissors } from "lucide-react"
-import { motion } from "motion/react"
+import { animate, AnimatePresence, motion } from "motion/react"
 import { RadioGroup, Tabs } from "radix-ui"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -41,7 +41,7 @@ function HizmetSec({ r }: { r: R }) {
               {secili && <motion.span layoutId="hizmet-secili" aria-hidden="true" className="secim-zemini absolute inset-0 rounded-2xl bg-secili" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
               <span className="relative flex size-full flex-col items-start gap-2.5 self-stretch p-3.5">
                 <span className="flex w-full items-center justify-between">
-                  <Simge aria-hidden="true" className="size-6" strokeWidth={1.6} />
+                  <Simge aria-hidden="true" className={`size-6 ${secili ? "simge-oyna" : ""}`} strokeWidth={1.6} />
                   <span aria-hidden="true" className={`grid size-5 place-items-center rounded-full border ${secili ? "border-current" : "border-soluk/40"}`}>
                     {secili && <Check className="size-3.5" strokeWidth={3} />}
                   </span>
@@ -63,8 +63,14 @@ function Yaprak({ gun, sira }: { gun: Gun; sira: number }) {
   const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : `${sira} gün sonra`
   return (
     <div className="yaprak">
-      <span className="text-center font-baslik text-[7.5rem] leading-none font-black tabular-nums">{gun.no}</span>
-      <span className="min-w-0">
+      <span className="relative block h-[7.5rem] overflow-hidden text-center font-baslik text-[7.5rem] leading-none font-black tabular-nums">
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span key={gun.iso} className="block" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }} transition={{ type: "spring", duration: 0.5, bounce: 0.18 }}>
+            {gun.no}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span key={gun.iso} className="yaprak-yazi min-w-0">
         <span className="block font-baslik text-4xl leading-none font-extrabold">{haftaGunu}</span>
         <span className="mt-0.5 block text-sm font-semibold text-vurgu">{yakin}</span>
         <span className="mt-2 block border-t border-cizgi pt-2 text-xs leading-relaxed text-soluk tabular-nums">
@@ -89,7 +95,7 @@ function GunSec({ r }: { r: R }) {
         <span aria-hidden="true" className="takvim-halka" />
       </div>
       <div className="relative" aria-hidden="true">
-        <Yaprak key={r.gun.iso} gun={r.gun} sira={sira(r.gun)} />
+        <Yaprak gun={r.gun} sira={sira(r.gun)} />
       </div>
       <div className="takvim-delik" aria-hidden="true" />
       <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={r.gunSec} className="grid grid-cols-7 gap-1 px-2 pb-2">
@@ -122,7 +128,7 @@ function SaatSec({ r }: { r: R }) {
             key={d.id}
             value={d.id}
             disabled={!d.saatler.length}
-            className="cursor-pointer rounded-lg text-sm font-medium whitespace-nowrap text-soluk disabled:cursor-default disabled:opacity-45 data-[state=active]:bg-yuzey data-[state=active]:text-murekkep data-[state=active]:shadow-sm dark:data-[state=active]:bg-white/12 max-[22rem]:text-xs"
+            className="cursor-pointer rounded-lg text-sm font-medium whitespace-nowrap text-soluk disabled:cursor-default disabled:opacity-45 data-[state=active]:bg-yuzey data-[state=active]:text-murekkep data-[state=active]:shadow-sm max-[22rem]:text-xs"
           >
             {d.ad}
           </Tabs.Trigger>
@@ -131,11 +137,12 @@ function SaatSec({ r }: { r: R }) {
       <RadioGroup.Root aria-label="Randevu saati" value={r.saat === null ? "" : String(r.saat)} onValueChange={(v) => r.saatSec(Number(v))}>
         {acik.map((d) => (
           <Tabs.Content key={d.id} value={d.id} tabIndex={-1} className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6">
-            {d.saatler.map((s) => (
+            {d.saatler.map((s, i) => (
               <RadioGroup.Item
                 key={s}
                 value={String(s)}
-                className="h-11 cursor-pointer rounded-xl border border-cizgi bg-yuzey text-[0.95rem] font-medium tabular-nums transition-colors hover:border-soluk data-[state=checked]:border-secili data-[state=checked]:bg-secili data-[state=checked]:text-secili-yazi"
+                style={{ animationDelay: `${i * 30}ms` }}
+                className="saat-kutu h-11 cursor-pointer rounded-xl border border-cizgi bg-yuzey shadow-sm text-[0.95rem] font-medium tabular-nums transition-colors hover:border-soluk data-[state=checked]:border-secili data-[state=checked]:bg-secili data-[state=checked]:text-secili-yazi"
               >
                 {saatYaz(s)}
               </RadioGroup.Item>
@@ -145,6 +152,22 @@ function SaatSec({ r }: { r: R }) {
       </RadioGroup.Root>
     </Tabs.Root>
   )
+}
+
+function Sayi({ deger }: { deger: number }) {
+  const yer = useRef<HTMLSpanElement>(null)
+  const onceki = useRef(deger)
+  useEffect(() => {
+    const bas = onceki.current
+    onceki.current = deger
+    if (bas === deger || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      yer.current!.textContent = String(deger)
+      return
+    }
+    const a = animate(bas, deger, { duration: 0.6, onUpdate: (v) => (yer.current!.textContent = String(Math.round(v))) })
+    return () => a.stop()
+  }, [deger])
+  return <span ref={yer}>{deger}</span>
 }
 
 function Satir({ ad, deger }: { ad: string; deger: string }) {
@@ -170,7 +193,7 @@ export function Randevu() {
   }
 
   return (
-    <section id="randevu" aria-labelledby="randevu-baslik" className="px-4 pt-6 pb-14 md:px-10 md:py-24">
+    <section id="randevu" aria-labelledby="randevu-baslik" className="levha kagit relative z-10 -mt-6 rounded-t-[1.75rem] bg-zemin px-4 pt-8 pb-14 md:px-10 md:py-24">
       <div className="mx-auto max-w-5xl">
         <h2 id="randevu-baslik" className="text-6xl md:text-7xl">Sıranı ayır.</h2>
         <form onSubmit={gonder} noValidate className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
@@ -202,7 +225,7 @@ export function Randevu() {
                 ref={adRef} id="ad" name="ad" autoComplete="name" enterKeyHint="send" maxLength={60}
                 value={r.ad} onChange={(e) => r.adYaz(e.target.value)} placeholder="Ad soyad"
                 aria-invalid={r.adUyarisi ? true : undefined} aria-describedby="ad-uyari"
-                className="h-12 bg-yuzey px-4 text-base md:text-base dark:bg-yuzey"
+                className="h-12 bg-yuzey px-4 text-base md:text-base"
               />
               <Uyari id="ad-uyari">{r.adUyarisi}</Uyari>
             </div>
@@ -218,9 +241,9 @@ export function Randevu() {
             </dl>
             <p className="flex items-baseline justify-between py-3">
               <span className="text-sm text-soluk">Tutar</span>
-              <span className="font-baslik text-4xl font-extrabold tabular-nums">{r.hizmet.fiyat} ₺</span>
+              <span className="font-baslik text-4xl font-extrabold tabular-nums"><Sayi deger={r.hizmet.fiyat} /> ₺</span>
             </p>
-            <Button type="submit" className="h-12 w-full cursor-pointer text-[0.95rem] font-semibold">
+            <Button type="submit" className={`h-12 w-full cursor-pointer text-[0.95rem] font-semibold ${r.saat !== null && r.ad.trim() ? "isilti" : ""}`}>
               <MessageCircle aria-hidden="true" /> WhatsApp’tan gönder
             </Button>
             <p className="mt-3 text-xs leading-relaxed text-soluk" aria-live="polite">

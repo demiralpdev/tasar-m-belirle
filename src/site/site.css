@@ -10,55 +10,33 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---- Malzemeler ----
-   Kireç taşı, sıva ve mürekkep. Vurgu rengi yok; sıcaklık yalnız ışıktan gelir. */
+   Tek tema, aydınlık. Şekil ile zemin hiçbir yerde aynı tonda değil:
+   taş duvar (orta) üstünde mürekkep yazı ve koyu el; açık taş sayfa üstünde beyaz kartlar; seçilen mürekkep. */
 :root {
-  --zemin: #e9e6e0;
-  --yuzey: #f5f3ef;
-  --gomme: #e0dcd5;
-  --murekkep: #23211e;
-  --soluk: #5f5a53;
-  --cizgi: rgb(40 34 26 / 0.11);
-  --vurgu: #23211e;
-  --secili: #2b2825;
-  --secili-yazi: #f6f3ee;
-  --birincil: #2b2825;
-  --birincil-yazi: #f6f3ee;
+  --zemin: #e2dcd0;
+  --yuzey: #fffdf8;
+  --gomme: #e8e2d7;
+  --murekkep: #16140f;
+  --soluk: #4c463e;
+  --cizgi: rgb(40 32 20 / 0.16);
+  --vurgu: #16140f;
+  --secili: #16140f;
+  --secili-yazi: #fffdf8;
+  --birincil: #16140f;
+  --birincil-yazi: #fffdf8;
   --hata: #9b3326;
-  --cilt: #e4e0d9;
-  --duvar: #d9d4cc;
-  --perde: rgb(233 230 224 / 0.45);
-  --gunes: rgb(255 250 238 / 0.92);
-  --golge-renk: rgb(48 36 22 / 0.34);
+  --cilt: #16140f;
+  --duvar: #cbc2b0;
+  --gunes: rgb(255 249 232 / 0.95);
+  --golge-renk: rgb(48 34 16 / 0.42);
   --gx: 10px;
   --gy: 14px;
   --siva: url("./golge/siva.webp");
   /* Değişken olarak tanımlı: görseller dosyaya bir kez gömülür. */
   --dal-1: url("./golge/dal-1.webp");
   --dal-2: url("./golge/dal-2.webp");
-  --golge: inset 0 1px 0 rgb(255 255 255 / 0.75), 0 1px 2px rgb(48 36 22 / 0.1), calc(var(--gx) * 0.7) var(--gy) 28px -14px rgb(48 36 22 / 0.3);
+  --golge: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 3px rgb(48 36 22 / 0.18), calc(var(--gx) * 0.7) var(--gy) 30px -14px rgb(48 36 22 / 0.45);
 }
-.dark {
-  --zemin: #131211;
-  --yuzey: #1d1c1a;
-  --gomme: #272523;
-  --murekkep: #e2dfd9;
-  --soluk: #98938b;
-  --cizgi: rgb(255 244 228 / 0.09);
-  --vurgu: #e2dfd9;
-  --secili: #3d3a36;
-  --secili-yazi: #fbf8f3;
-  --birincil: #dcd8d1;
-  --birincil-yazi: #191816;
-  --hata: #ee9a8d;
-  --cilt: #24221f;
-  --duvar: #191816;
-  --perde: rgb(19 18 17 / 0.72);
-  --gunes: rgb(255 228 190 / 0.2);
-  --golge-renk: rgb(0 0 0 / 0.65);
-  --golge: inset 0 1px 0 rgb(255 232 200 / 0.09), 0 16px 30px -16px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 244 228 / 0.05);
-}
-/* Koyu temada seçim, parlak bir blok yerine yükselen yüzey ve ince bir ışık kenarıyla belli olur. */
-.dark [role="radio"][data-state="checked"], .dark .secim-zemini { box-shadow: inset 0 0 0 1.5px rgb(255 236 208 / 0.6); }
 
 @theme inline {
   --font-sans: "Archivo Variable", sans-serif;
@@ -92,102 +70,83 @@
   * { @apply border-border; }
   :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
-  html.dark { color-scheme: dark; }
-  body { @apply bg-background font-sans text-foreground antialiased; background-image: linear-gradient(var(--perde), var(--perde)), var(--siva); background-size: 256px; background-blend-mode: normal, soft-light; }
+  body { @apply bg-background font-sans text-foreground antialiased; background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
   h1, h2 { font-family: var(--font-baslik); font-weight: 800; text-wrap: balance; }
 }
 
 .foto { filter: grayscale(1) contrast(0.96) brightness(1.04); }
-.dark .foto { filter: grayscale(1) contrast(0.96) brightness(0.9); }
 
-/* ---- Kapak: sıvalı bir duvar. Güneş saate göre pencereden vurur, dal gölgesi ışığın içinde sallanır,
-   el ve isim aynı yöne gölge düşürür. ---- */
-.duvar { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(to bottom, var(--duvar) 62%, var(--zemin)); }
-.duvar::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(calc(var(--yon) * -90deg), rgb(255 250 240 / 0.45), transparent 45%, rgb(48 36 22 / 0.14));
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
-}
-.dark .duvar::before { background: radial-gradient(90% 60% at 50% 0%, rgb(255 228 190 / 0.1), transparent 70%); }
-.duvar-doku { position: absolute; inset: 0; pointer-events: none; background: var(--siva); background-size: 256px; mix-blend-mode: soft-light; mask-image: linear-gradient(to bottom, #000 65%, transparent); }
-.pencere { position: absolute; top: 3.5rem; bottom: 1rem; left: 50%; width: min(25rem, 92%); translate: -50% 0; transform: skewX(var(--egim)); pointer-events: none; }
-.pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(5px); }
-.duvar-ufuk .pencere { --gunes: rgb(255 228 190 / 0.9); }
-.pencere.huzme { z-index: 20; mix-blend-mode: soft-light; translate: -50% 0; }
-.huzme svg { opacity: 0.65; }
-.lamba {
-  display: none; position: absolute; inset: 0; pointer-events: none; filter: blur(14px);
-  background: conic-gradient(from 148deg at 50% -6%, transparent 0deg, var(--gunes) 22deg, var(--gunes) 42deg, transparent 64deg);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
-}
-/* Gece ve koyu temada güneş yerine tepedeki lamba. */
-.duvar-gece .pencere, .dark .pencere { display: none; }
-.duvar-gece .lamba, .dark .lamba { display: block; }
-.duvar-gece .lamba { --gunes: rgb(255 238 208 / 0.75); }
-.dark .duvar-gece .lamba { --gunes: rgb(255 228 190 / 0.2); }
+/* ---- Kapak: güneş alan sıvalı bir duvar. İsim üstte, el ve kol sayfanın içinden yükselir. ---- */
+.duvar { position: relative; isolation: isolate; overflow: hidden; background: var(--duvar); }
+.duvar-doku { position: absolute; inset: 0; pointer-events: none; background: var(--siva); background-size: 256px; mix-blend-mode: soft-light; }
+.pencere { position: absolute; top: 3.5rem; bottom: 0; left: 50%; width: min(24rem, 92%); translate: calc(-50% + var(--ix, 0px)) 0; transition: translate 0.7s ease-out; transform: skewX(var(--egim)); pointer-events: none; }
+.pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(4px); }
+.duvar-ufuk .pencere { --gunes: rgb(255 228 186 / 0.95); }
 
-.dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; pointer-events: none; background: rgb(48 38 26 / 0.42); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); z-index: 15; mix-blend-mode: multiply; }
-.dal { transform-origin: 50% 0; }
+.dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; pointer-events: none; background: rgb(48 36 20 / 0.45); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); mix-blend-mode: multiply; transform-origin: 50% 0; }
 .dal-sol { left: -2rem; }
 .dal-sag { right: -2rem; scale: -1 1; }
-.dark .dal { background: rgb(0 0 0 / 0.75); }
 
-.toz { position: absolute; inset: 4rem 15% 3rem; z-index: 21; pointer-events: none; }
-.toz span { position: absolute; width: 3px; height: 3px; border-radius: 9999px; background: #fff6e4; box-shadow: 0 0 6px 1px rgb(255 240 210 / 0.8); opacity: 0.7; }
-.toz span:nth-child(3n) { width: 2px; height: 2px; }
+.kapak-izgara { position: relative; display: grid; grid-template-areas: "ad" "bilgi" "el"; justify-items: center; max-width: 68rem; margin-inline: auto; }
+.kapak-ad { grid-area: ad; width: 100%; max-width: 23rem; color: var(--murekkep); filter: drop-shadow(calc(var(--gx) * 0.5) calc(var(--gy) * 0.5) 3px var(--golge-renk)); }
+.kapak-bilgi { grid-area: bilgi; width: 100%; max-width: 23rem; margin-top: 0.9rem; }
+.dev-kelime { display: block; width: 100%; white-space: nowrap; font-family: var(--font-baslik); font-weight: 900; line-height: 0.87; text-align: left; }
+.harf { display: inline-block; }
 
-.kabartma { position: relative; z-index: 22; filter: drop-shadow(calc(var(--gx) * 0.45) calc(var(--gy) * 0.45) 4px var(--golge-renk)); }
-.dark .kabartma { position: relative; z-index: 22; filter: drop-shadow(0 10px 12px var(--golge-renk)); }
-.dev-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 850; }
-.sahne { --el: 25rem; width: 100%; max-width: 18.5rem; margin-inline: auto; color: var(--murekkep); }
-.sahne-el { height: 16.5rem; margin-top: 0.6rem; }
-.el-govde { position: relative; left: 3%; width: calc(var(--el) * 1100 / 2523); margin-inline: auto; filter: drop-shadow(var(--gx) var(--gy) 14px var(--golge-renk)); }
-.dark .el-govde { filter: drop-shadow(0 18px 18px var(--golge-renk)); }
-.el-kes { position: relative; height: 16.5rem; overflow: hidden; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
-.el-kes img { display: block; width: 100%; height: var(--el); max-width: none; filter: grayscale(1) contrast(1.16) brightness(0.95); }
-.dark .el-kes img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
-/* Işığın geldiği taraftaki parlak kenar. */
-.el-kenar { position: absolute; inset: 0 0 auto; height: var(--el); mask-size: 100% 100%; mix-blend-mode: soft-light; background: linear-gradient(calc(var(--yon) * -90deg), #fff3dc 10%, transparent 55%, rgb(30 20 8 / 0.55)); }
-.dark .el-kenar { mix-blend-mode: screen; background: linear-gradient(to bottom, rgb(255 220 172 / 0.42), transparent 45%); }
-.sahne-alt { margin-top: -3.5rem; }
+/* El: fotoğrafın tamamı, kol kesilmeden aşağıdaki levhanın altına girer. */
+.el-sahne { grid-area: el; --el-boy: clamp(23rem, calc(100svh - 22rem), 36rem); position: relative; height: var(--el-boy); width: calc(var(--el-boy) * 1100 / 2523); margin-top: 0.75rem; left: 3%; }
+.el-govde { position: absolute; inset: 0; filter: drop-shadow(var(--gx) var(--gy) 12px var(--golge-renk)); }
+.el-parca { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 38.36% 21.64%; user-select: none; filter: grayscale(1) sepia(0.18) contrast(1.28) brightness(0.84); }
+.makas-dugme { position: absolute; inset: 0 0 auto; height: 36%; cursor: pointer; border-radius: 1rem; }
+.teller { position: absolute; left: 38%; top: 4%; pointer-events: none; }
+.sac { position: absolute; width: 22px; height: 22px; fill: none; stroke: var(--murekkep); stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
 @media (min-width: 48rem) {
-  .sahne { --el: min(34rem, 72svh); max-width: 22rem; }
-  .sahne-el, .el-kes { height: min(23rem, 50svh); }
-  .pencere { left: 68%; width: 30rem; }
+  .kapak-izgara { grid-template-areas: "ad el" "bilgi el"; grid-template-columns: minmax(0, 34rem) auto; grid-template-rows: auto auto; justify-content: space-between; align-content: center; column-gap: 3rem; }
+  .kapak-ad { max-width: none; align-self: end; }
+  .kapak-bilgi { max-width: none; margin-top: 2rem; align-self: start; }
+  .el-sahne { --el-boy: max(30rem, calc(100svh - 5rem)); margin-top: 0; align-self: end; left: 0; }
+  .pencere { left: 72%; width: 32rem; }
   .dal { width: 34rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Rüzgârda dal ve bulut geçerken değişen ışık; düzensiz ve yavaş. */
-  .dal-sol { animation: salin 11s ease-in-out infinite; }
-  .dal-sag { animation: salin 13s ease-in-out infinite; }
-  .pencere svg { animation: bulut 17s ease-in-out infinite; }
-  .toz span { animation: suzul 19s ease-in-out infinite alternate; }
+  .dal-sol { animation: salin 9s ease-in-out infinite; }
+  .dal-sag { animation: salin 11s ease-in-out infinite; }
+  .pencere svg { animation: bulut 13s ease-in-out infinite; }
+  .nabiz { animation: nabiz 2.2s ease-out infinite; }
+  .simge-oyna { animation: oyna 0.6s ease-out; }
+  .yaprak-yazi { animation: belir 0.4s ease-out; }
+  .saat-kutu { animation: patla 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards; }
+  .isilti::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 253 248 / 0.45) 50%, transparent 62%); animation: isilti 2.6s ease-in-out infinite; }
 }
-@keyframes salin { 0%, 100% { rotate: 0deg; } 30% { rotate: 2.2deg; } 55% { rotate: 0.6deg; } 78% { rotate: -1.4deg; } }
-@keyframes bulut { 0%, 100% { opacity: 1; } 40% { opacity: 0.78; } 65% { opacity: 0.93; } }
-@keyframes suzul { from { transform: translate(0, 0); } 50% { transform: translate(14px, 22px); } to { transform: translate(-10px, 46px); } }
+@keyframes salin { 0%, 100% { rotate: 0deg; } 30% { rotate: 3.4deg; } 55% { rotate: 0.8deg; } 78% { rotate: -2.2deg; } }
+@keyframes bulut { 0%, 100% { opacity: 1; } 40% { opacity: 0.62; } 65% { opacity: 0.9; } }
+@keyframes nabiz { 0% { box-shadow: 0 0 0 0 rgb(22 20 15 / 0.45); } 70%, 100% { box-shadow: 0 0 0 7px rgb(22 20 15 / 0); } }
+@keyframes oyna { 30% { rotate: -22deg; scale: 1.25; } 60% { rotate: 12deg; } }
+@keyframes patla { from { opacity: 0; scale: 0.7; } }
+@keyframes isilti { 0% { translate: -100% 0; } 55%, 100% { translate: 100% 0; } }
+.isilti { position: relative; overflow: hidden; }
+
+/* Dükkân fotoğrafından bir kez geçen ışık. */
+.tarama { position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(100deg, transparent, rgb(255 236 200 / 0.55), transparent); mix-blend-mode: soft-light; }
+.levha { box-shadow: 0 -14px 30px -14px rgb(48 36 22 / 0.5); }
 
 /* Kâğıt ve taş yüzeyler de aynı dokuyu taşır. */
 .kagit { background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
 
-.dark .kagit, .dark .takvim, .dark .baski { background-image: linear-gradient(rgb(29 28 26 / 0.7), rgb(29 28 26 / 0.7)), var(--siva); background-blend-mode: normal, soft-light; }
-
 /* Sayfa sonunda aynı dalın gölgesi ismin üstüne düşer. */
 .son { position: relative; isolation: isolate; overflow: hidden; }
 .son::after { content: ""; position: absolute; top: 0; right: -2rem; width: min(20rem, 70%); aspect-ratio: 620 / 700; pointer-events: none; background: rgb(48 38 26 / 0.24); mask: var(--dal-2) top right / contain no-repeat; filter: blur(2px); }
-.dark .son::after { background: rgb(0 0 0 / 0.7); }
 
-/* Sayfa sonundaki isim yazı değil, zemindeki bir iz gibi durur. */
-.iz { color: color-mix(in oklab, var(--murekkep) 16%, var(--zemin)); }
+/* Sayfa sonundaki isim zeminden net ayrılır. */
+.iz { color: var(--murekkep); }
 
 /* ---- Duvar takvimi ---- */
 .takvim { overflow: hidden; border-radius: 1.25rem; background-color: var(--yuzey); box-shadow: var(--golge); background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
-.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--murekkep); }
-.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--vurgu); box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45); }
+.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--yuzey); }
+.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--zemin); box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.55); }
 .yaprak { position: relative; display: grid; grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 0.9rem 1.25rem 1rem; text-align: left; }
-@media (prefers-reduced-motion: no-preference) {
-  .yaprak { animation: belir 0.25s ease-out; }
-}
 @keyframes belir {
   from { opacity: 0.25; }
 }

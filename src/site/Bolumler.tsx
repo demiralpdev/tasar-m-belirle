@@ -1,17 +1,19 @@
 import { useState } from "react"
 import { MessageCircle, Phone } from "lucide-react"
+import { motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { Harita } from "@/components/Harita"
 import { Makas } from "@/components/Makas"
 import { CALISMA, DUKKAN, DUKKAN_FOTO, GALERI, TEMSILI_FOTOGRAF } from "@/data/dukkan"
 import { saatYaz, waBaglantisi } from "@/lib/randevu"
-import { Kelime } from "./Kapak"
+import { Kelime } from "./Kelime"
 
 export function Dukkan() {
   return (
     <section aria-labelledby="dukkan-baslik" className="pt-6 md:pt-10">
-      <div className="relative">
-        <img src={DUKKAN_FOTO} alt="Tuğla duvarlı berber dükkânında üç koltuk" loading="lazy" className="foto h-64 w-full object-cover md:h-112" />
+      <div className="relative overflow-hidden">
+        <motion.img src={DUKKAN_FOTO} alt="Tuğla duvarlı berber dükkânında üç koltuk" loading="lazy" className="foto h-64 w-full object-cover md:h-112" initial={{ scale: 1.18 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.8, ease: [0.2, 0.7, 0.2, 1] }} />
+        <motion.div aria-hidden="true" className="tarama" initial={{ x: "-120%" }} whileInView={{ x: "320%" }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, delay: 0.3, ease: "easeInOut" }} />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
         <h2 id="dukkan-baslik" className="absolute inset-x-0 bottom-0 px-4 pb-4 text-[2.75rem] leading-[0.92] text-[#f2eee5] md:px-10 md:pb-8 md:text-7xl">
           Sabah 8’den<br />akşam 11’e kadar.
@@ -43,7 +45,14 @@ export function Galeri() {
           const { egim, koken } = DURUS[i]
           const buyuk = secili === i
           return (
-            <li key={f.src} className={`relative ${buyuk ? "z-20" : ""}`}>
+            <motion.li
+              key={f.src}
+              className={`relative ${buyuk ? "z-20" : ""}`}
+              initial={{ opacity: 0, y: -46, rotate: -egim * 3, scale: 1.15 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ type: "spring", duration: 0.7, bounce: 0.25, delay: (i % 3) * 0.12 }}
+            >
               <button
                 type="button"
                 onClick={() => setSecili(buyuk ? null : i)}
@@ -54,7 +63,7 @@ export function Galeri() {
               >
                 <img src={f.src} alt={f.alt} loading="lazy" className="foto aspect-4/5 w-full object-cover" />
               </button>
-            </li>
+            </motion.li>
           )
         })}
       </ul>
@@ -96,9 +105,9 @@ export function Altlik() {
   return (
     <footer className="son border-t border-cizgi px-3 pt-8 pb-28 text-center md:px-10 md:pb-10">
       <p className="font-baslik text-4xl font-black">Sıhhatler olsun.</p>
-      <div aria-hidden="true" className="iz mx-auto mt-6 max-w-3xl pt-3">
-        <Kelime yazi="İLBEYLİ" className="" />
-      </div>
+      <motion.div aria-hidden="true" className="iz mx-auto mt-6 max-w-3xl pt-3" initial="gizli" whileInView="acik" viewport={{ once: true, amount: 0.6 }} transition={{ staggerChildren: 0.07 }}>
+        <Kelime yazi="İLBEYLİ" />
+      </motion.div>
       <p className="mt-5 flex items-center justify-center gap-2 text-sm text-soluk">
         <Makas className="h-6 text-murekkep" />
         <span>{DUKKAN.ad}, {DUKKAN.ilce}</span>
