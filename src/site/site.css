@@ -93,11 +93,12 @@
 .dark .isik-ufuk { --isik: rgb(226 150 82 / 0.18); }
 .dark .isik-gece { --isik: rgb(148 172 214 / 0.14); }
 .dev-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 850; }
-.sahne { width: 100%; max-width: 22rem; margin-inline: auto; color: var(--murekkep); }
-.sahne-el { height: 15rem; margin-top: 0.5rem; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
-.sahne-el img { position: relative; left: 3%; height: 22rem; width: auto; max-width: none; }
-.sahne-alt { position: relative; margin-top: -4.25rem; }
+.sahne { width: 100%; max-width: 18.5rem; margin-inline: auto; color: var(--murekkep); }
+.sahne-el { height: 16rem; margin-top: 0.75rem; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+.sahne-el img { position: relative; left: 3%; height: 24rem; width: auto; max-width: none; }
+.sahne-alt { position: relative; margin-top: -3.5rem; }
 @media (min-width: 48rem) {
+  .sahne { max-width: 22rem; }
   .sahne-el { height: min(24rem, 52svh); }
   .sahne-el img { height: min(34rem, 74svh); }
 }
