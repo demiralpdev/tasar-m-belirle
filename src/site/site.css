@@ -84,30 +84,29 @@
 .pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(4px); }
 .duvar-ufuk .pencere { --gunes: rgb(255 228 186 / 0.95); }
 
-.dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; pointer-events: none; background: rgb(48 36 20 / 0.45); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); mix-blend-mode: multiply; transform-origin: 50% 0; }
+.dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; pointer-events: none; background: rgb(48 36 20 / 0.45); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); mix-blend-mode: multiply; transform-origin: 50% 0; z-index: 1; }
 .dal-sol { left: -2rem; }
 .dal-sag { right: -2rem; scale: -1 1; }
 
-.kapak-izgara { position: relative; display: grid; grid-template-areas: "ad" "bilgi" "el"; justify-items: center; max-width: 68rem; margin-inline: auto; }
-.kapak-ad { grid-area: ad; width: 100%; max-width: 23rem; color: var(--murekkep); filter: drop-shadow(calc(var(--gx) * 0.5) calc(var(--gy) * 0.5) 3px var(--golge-renk)); }
-.kapak-bilgi { grid-area: bilgi; width: 100%; max-width: 23rem; margin-top: 0.9rem; }
-.dev-kelime { display: block; width: 100%; white-space: nowrap; font-family: var(--font-baslik); font-weight: 900; line-height: 0.87; text-align: left; }
-.harf { display: inline-block; }
+.pencere.huzme { z-index: 5; mix-blend-mode: soft-light; }
+.huzme svg { opacity: 0.6; }
 
-/* El: fotoğrafın tamamı, kol kesilmeden aşağıdaki levhanın altına girer. */
-.el-sahne { grid-area: el; --el-boy: clamp(21rem, calc(100svh - 25.5rem), 36rem); position: relative; height: var(--el-boy); width: calc(var(--el-boy) * 1100 / 2523); margin-top: 0.75rem; left: 3%; }
-.el-govde { position: absolute; inset: 0; filter: drop-shadow(var(--gx) var(--gy) 12px var(--golge-renk)); }
-.el-parca { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 38.36% 21.64%; user-select: none; filter: grayscale(1) sepia(0.18) contrast(1.28) brightness(0.84); }
-.makas-dugme { position: absolute; inset: 0 0 auto; height: 36%; cursor: pointer; border-radius: 1rem; }
-.teller { position: absolute; left: 38%; top: 4%; pointer-events: none; }
-.sac { position: absolute; width: 22px; height: 22px; fill: none; stroke: var(--murekkep); stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+/* Sıra: İLBEYLİ, el ve makas, BERBER. Kol, BERBER'in önünden geçip aşağıdaki levhanın altına girer. */
+.sahne { --el: 25rem; --el-kutu: 16.5rem; width: 100%; max-width: 18.5rem; margin-inline: auto; color: var(--murekkep); }
+.ad-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 850; }
+.ad-ust, .ad-alt { position: relative; z-index: 2; filter: drop-shadow(calc(var(--gx) * 0.45) calc(var(--gy) * 0.45) 4px var(--golge-renk)); }
+.sahne-el { position: relative; z-index: 3; height: var(--el-kutu); margin-top: 0.6rem; pointer-events: none; }
+.el-govde { position: relative; left: 0.6rem; width: calc(var(--el) * 1100 / 2523); height: var(--el); margin-inline: auto; filter: drop-shadow(var(--gx) var(--gy) 12px var(--golge-renk)); }
+.el-foto { display: block; width: 100%; height: 100%; max-width: none; filter: grayscale(1) sepia(0.18) contrast(1.28) brightness(0.84); }
+/* Işığın geldiği taraftaki parlak kenar. */
+.el-kenar { position: absolute; inset: 0; mask-size: 100% 100%; mix-blend-mode: soft-light; background: linear-gradient(calc(var(--yon) * -90deg), #fff3dc 10%, transparent 55%, rgb(30 20 8 / 0.55)); }
+.sahne-alt { position: relative; margin-top: -3.5rem; }
+/* BERBER'in kola denk gelen parçaları: aynı yazı, açık renkte, yalnız kolun üstünde görünür. */
+.ad-kol { position: absolute; inset: 0; z-index: 4; color: var(--yuzey); pointer-events: none; mask-repeat: no-repeat; mask-size: calc(var(--el) * 1100 / 2523) var(--el); mask-position: calc(50% + 0.6rem) calc(3.5rem - var(--el-kutu)); }
 
 @media (min-width: 48rem) {
-  .kapak-izgara { grid-template-areas: "ad el" "bilgi el"; grid-template-columns: minmax(0, 34rem) auto; grid-template-rows: auto auto; justify-content: space-between; align-content: center; column-gap: 3rem; }
-  .kapak-ad { max-width: none; align-self: end; }
-  .kapak-bilgi { max-width: none; margin-top: 2rem; align-self: start; }
-  .el-sahne { --el-boy: max(30rem, calc(100svh - 5rem)); margin-top: 0; align-self: end; left: 0; }
-  .pencere { left: 72%; width: 32rem; }
+  .sahne { --el: min(34rem, 72svh); --el-kutu: min(23rem, 50svh); max-width: 22rem; }
+  .pencere { left: 68%; width: 30rem; }
   .dal { width: 34rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
