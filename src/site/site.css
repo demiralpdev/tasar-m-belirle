@@ -26,6 +26,7 @@
   --hata: #9b3326;
   --cilt: #e4e0d9;
   --duvar: #d9d4cc;
+  --perde: rgb(233 230 224 / 0.45);
   --gunes: rgb(255 250 238 / 0.92);
   --golge-renk: rgb(48 36 22 / 0.34);
   --gx: 10px;
@@ -51,6 +52,7 @@
   --hata: #ee9a8d;
   --cilt: #24221f;
   --duvar: #191816;
+  --perde: rgb(19 18 17 / 0.72);
   --gunes: rgb(255 228 190 / 0.2);
   --golge-renk: rgb(0 0 0 / 0.65);
   --golge: inset 0 1px 0 rgb(255 232 200 / 0.09), 0 16px 30px -16px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 244 228 / 0.05);
@@ -91,7 +93,7 @@
   :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
   html.dark { color-scheme: dark; }
-  body { @apply bg-background font-sans text-foreground antialiased; background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
+  body { @apply bg-background font-sans text-foreground antialiased; background-image: linear-gradient(var(--perde), var(--perde)), var(--siva); background-size: 256px; background-blend-mode: normal, soft-light; }
   h1, h2 { font-family: var(--font-baslik); font-weight: 800; text-wrap: balance; }
 }
 
@@ -134,19 +136,20 @@
 .toz span { position: absolute; width: 3px; height: 3px; border-radius: 9999px; background: #fff6e4; box-shadow: 0 0 6px 1px rgb(255 240 210 / 0.8); opacity: 0.7; }
 .toz span:nth-child(3n) { width: 2px; height: 2px; }
 
-.kabartma { filter: drop-shadow(calc(var(--gx) * 0.45) calc(var(--gy) * 0.45) 4px var(--golge-renk)); }
-.dark .kabartma { filter: drop-shadow(0 10px 12px var(--golge-renk)); }
+.kabartma { position: relative; z-index: 22; filter: drop-shadow(calc(var(--gx) * 0.45) calc(var(--gy) * 0.45) 4px var(--golge-renk)); }
+.dark .kabartma { position: relative; z-index: 22; filter: drop-shadow(0 10px 12px var(--golge-renk)); }
 .dev-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 850; }
 .sahne { --el: 25rem; width: 100%; max-width: 18.5rem; margin-inline: auto; color: var(--murekkep); }
 .sahne-el { height: 16.5rem; margin-top: 0.6rem; }
 .el-govde { position: relative; left: 3%; width: calc(var(--el) * 1100 / 2523); margin-inline: auto; filter: drop-shadow(var(--gx) var(--gy) 14px var(--golge-renk)); }
 .dark .el-govde { filter: drop-shadow(0 18px 18px var(--golge-renk)); }
 .el-kes { position: relative; height: 16.5rem; overflow: hidden; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
-.el-kes img { display: block; width: 100%; height: var(--el); max-width: none; }
+.el-kes img { display: block; width: 100%; height: var(--el); max-width: none; filter: grayscale(1) contrast(1.16) brightness(0.95); }
+.dark .el-kes img { filter: grayscale(1) contrast(1.1) brightness(0.9); }
 /* Işığın geldiği taraftaki parlak kenar. */
 .el-kenar { position: absolute; inset: 0 0 auto; height: var(--el); mask-size: 100% 100%; mix-blend-mode: soft-light; background: linear-gradient(calc(var(--yon) * -90deg), #fff3dc 10%, transparent 55%, rgb(30 20 8 / 0.55)); }
 .dark .el-kenar { mix-blend-mode: screen; background: linear-gradient(to bottom, rgb(255 220 172 / 0.42), transparent 45%); }
-.sahne-alt { position: relative; z-index: 2; margin-top: -3.5rem; }
+.sahne-alt { margin-top: -3.5rem; }
 @media (min-width: 48rem) {
   .sahne { --el: min(34rem, 72svh); max-width: 22rem; }
   .sahne-el, .el-kes { height: min(23rem, 50svh); }
