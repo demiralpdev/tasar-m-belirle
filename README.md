@@ -4,7 +4,7 @@ Tek sayfalık berber sitesi. Randevu, hazır mesajla WhatsApp'a gider; sunucu ve
 
 ## Açmak
 
-- `dist/index.html`: çift tıklayınca açılır. Yanındaki `dist/fotograflar/` klasörü aynı yerde durmalı.
+- `dist/index.html` (anasayfa) ve `dist/randevu.html` (randevu): çift tıklayınca açılır. Yanındaki `dist/fotograflar/` klasörü aynı yerde durmalı.
 - Canlı: https://demiralpdev.github.io/tasar-m-belirle/ (`gh-pages` dalı, `dist/` içeriği)
 
 ## Değiştirmek

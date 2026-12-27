@@ -73,7 +73,7 @@ export function Kapak() {
           </span>
         </div>
       </div>
-      <div className="relative z-10 hidden h-28 items-center justify-between gap-8 border-t border-is bg-white px-12 md:flex">
+      <div className="relative z-10 hidden h-28 items-center justify-between gap-8 border-t border-is bg-krem px-12 md:flex">
         <p className="font-dev text-3xl leading-none font-bold">
           {HIZMETLER[0].ad} {HIZMETLER[0].fiyat} ₺
         </p>
@@ -87,8 +87,8 @@ export function Kapak() {
           <Button asChild variant="outline" className="h-14 border-2 border-is px-6 text-base font-bold">
             <a href={`tel:${DUKKAN.telefon}`}><Phone aria-hidden="true" /> Ara</a>
           </Button>
-          <Button asChild className="h-14 px-8 text-base font-bold hover:bg-is hover:text-white">
-            <a href="#randevu">Randevu al</a>
+          <Button asChild className="h-14 px-8 text-base font-bold hover:bg-is/85">
+            <a href="./randevu.html">Randevu al</a>
           </Button>
         </div>
       </div>

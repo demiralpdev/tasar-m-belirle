@@ -76,11 +76,11 @@ export function Konum() {
           {DUKKAN.mahalle}, {DUKKAN.ilce}
           <span className="block text-celik">{saatYaz(CALISMA.acilis)} – {saatYaz(CALISMA.kapanis)}</span>
         </p>
-        <a href={`tel:${DUKKAN.telefon}`} className="mt-8 block font-dev text-[min(11.2vw,4.6rem)] leading-none font-black whitespace-nowrap tabular-nums hover:text-turuncu">
+        <a href={`tel:${DUKKAN.telefon}`} className="mt-8 block font-dev text-[min(11.2vw,4.6rem)] leading-none font-black whitespace-nowrap tabular-nums hover:underline">
           {DUKKAN.telefonYazi}
         </a>
         <div className="mt-6 flex gap-2">
-          <Button asChild className="h-14 min-w-0 flex-1 px-4 text-base font-bold hover:bg-is hover:text-white sm:flex-none">
+          <Button asChild className="h-14 min-w-0 flex-1 px-4 text-base font-bold hover:bg-is/85 sm:flex-none">
             <a href={waBaglantisi(`Merhaba ${DUKKAN.ad},`)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp’tan yaz</a>
           </Button>
           <Button asChild variant="outline" className="h-14 border-2 border-is px-5 text-base font-bold">
@@ -95,12 +95,12 @@ export function Konum() {
 
 export function Altlik() {
   return (
-    <footer className="overflow-hidden bg-is px-5 pt-16 pb-28 text-white md:px-12 md:pt-24 md:pb-12">
+    <footer className="overflow-hidden bg-tas px-5 pt-16 pb-28 md:px-12 md:pt-24 md:pb-12">
       <p className="font-dev text-[21vw] leading-[0.85] font-black md:text-[14.5vw]">
         Sıhhatler <span className="max-md:block">olsun.</span>
       </p>
-      <p className="mt-10 flex items-center gap-3 text-sm text-white/70">
-        <Makas className="h-9 text-white" />
+      <p className="mt-10 flex items-center gap-3 text-sm">
+        <Makas className="h-9" />
         <span>{DUKKAN.ad}, {DUKKAN.ilce}</span>
       </p>
     </footer>

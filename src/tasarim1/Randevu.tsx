@@ -25,7 +25,7 @@ function Zemin({ grup }: { grup: string }) {
 }
 
 const kutu =
-  "relative isolate rounded-lg border-2 border-cizgi bg-white transition-colors hover:border-is data-[state=checked]:border-is data-[state=checked]:text-white"
+  "relative isolate rounded-lg border-2 border-cizgi bg-krem transition-colors hover:border-is data-[state=checked]:border-is data-[state=checked]:text-krem"
 
 function Bolum({ baslik, children }: { baslik: string; children: ReactNode }) {
   return (
@@ -47,7 +47,7 @@ function SaatSec({ r }: { r: R }) {
   const dilim = acik.find((d) => d.id === secilen) ?? acik[0]
   return (
     <Tabs value={dilim.id} onValueChange={setSecilen}>
-      <TabsList className="h-13! w-full gap-1 bg-white p-1">
+      <TabsList className="h-13! w-full gap-1 bg-krem p-1">
         {r.dilimListesi.map((d) => (
           <TabsTrigger
             key={d.id}
@@ -102,8 +102,8 @@ export function Randevu() {
   }
 
   return (
-    <section id="randevu" aria-labelledby="randevu-baslik" className="bg-sis px-5 py-16 md:px-12 md:py-28">
-      <h2 id="randevu-baslik" className="font-dev text-6xl leading-[0.9] font-black md:text-8xl">Sıranı ayır.</h2>
+    <section id="randevu" aria-labelledby="randevu-baslik" className="bg-sis px-5 pt-8 pb-16 md:px-12 md:pt-16 md:pb-28">
+      <h1 id="randevu-baslik" className="font-dev text-6xl leading-[0.9] font-black md:text-8xl">Sıranı ayır.</h1>
       <form onSubmit={gonder} noValidate className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 xl:grid-cols-[minmax(0,44rem)_24rem] xl:justify-between">
         <div className="grid min-w-0 gap-10">
           <Bolum baslik="Ne yapılacak?">
@@ -149,7 +149,7 @@ export function Randevu() {
               ref={adRef} id="ad" name="ad" autoComplete="name" enterKeyHint="send" maxLength={60}
               value={r.ad} onChange={(e) => r.adYaz(e.target.value)} placeholder="Ad soyad"
               aria-invalid={r.adUyarisi ? true : undefined} aria-describedby="ad-uyari"
-              className="h-14 border-2 border-cizgi bg-white px-4 text-lg md:text-lg"
+              className="h-14 border-2 border-cizgi bg-krem px-4 text-lg md:text-lg"
             />
             <Uyari id="ad-uyari">{r.adUyarisi}</Uyari>
           </div>
@@ -161,7 +161,7 @@ export function Randevu() {
           animate={r.gonderilen ? { rotate: -2, y: -6 } : { rotate: 0, y: 0 }}
           transition={{ type: "spring", stiffness: 180, damping: 12 }}
         >
-          <div className="fis bg-white px-6 pt-7 pb-9">
+          <div className="fis bg-krem px-6 pt-7 pb-9">
             <p className="flex items-center gap-2 font-dev text-3xl font-black">
               <Makas className="h-9" /> <span>İLBEYLİ BERBER</span>
             </p>
@@ -177,7 +177,7 @@ export function Randevu() {
                 {r.hizmet.fiyat} ₺
               </motion.span>
             </p>
-            <Button type="submit" className="h-14 w-full text-base font-bold hover:bg-is hover:text-white">
+            <Button type="submit" className="h-14 w-full text-base font-bold hover:bg-is/85">
               <MessageCircle aria-hidden="true" /> WhatsApp’tan gönder
             </Button>
             <p className="mt-3 text-sm text-celik" aria-live="polite">

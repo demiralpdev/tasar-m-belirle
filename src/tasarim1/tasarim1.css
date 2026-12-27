@@ -11,15 +11,17 @@
 @theme inline {
   --font-sans: "Archivo Variable", sans-serif;
   --font-dev: "Big Shoulders Variable", "Archivo Variable", sans-serif;
-  --color-is: #17181b;
-  --color-sis: #eff0f2;
-  --color-celik: #5b5e66;
-  --color-cizgi: #d6d8dd;
-  --color-turuncu: #ff5a0a;
-  --color-background: #ffffff;
+  /* Turuncu yok: mürekkep, krem ve taş. */
+  --color-is: #16140f;
+  --color-krem: #fffdf8;
+  --color-sis: #e2dcd0;
+  --color-tas: #cbc2b0;
+  --color-celik: #4c463e;
+  --color-cizgi: #cfc7b8;
+  --color-background: #f1ede4;
   --color-foreground: var(--color-is);
-  --color-primary: var(--color-turuncu);
-  --color-primary-foreground: var(--color-is);
+  --color-primary: var(--color-is);
+  --color-primary-foreground: var(--color-krem);
   --color-muted: var(--color-sis);
   --color-muted-foreground: var(--color-celik);
   --color-border: var(--color-cizgi);
@@ -31,8 +33,7 @@
 
 @layer base {
   * { @apply border-border; }
-  :focus-visible { outline: 3px solid var(--color-turuncu); outline-offset: 3px; }
-  #randevu :focus-visible { outline-color: var(--color-is); }
+  :focus-visible { outline: 3px solid var(--color-is); outline-offset: 3px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background font-sans text-foreground antialiased; }
 }
@@ -46,14 +47,14 @@
 .kapak { --alt: 4.6rem; --h: calc(100svh - var(--alt)); position: relative; height: var(--h); overflow: hidden; }
 .kapak-sahne { position: absolute; inset: 0; --kol: max(66vw, (var(--h) - 5rem) / 2.294); }
 .kapak-bir, .kapak-iki { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-dev); font-weight: 900; line-height: 0.8; white-space: nowrap; }
-.kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-turuncu); }
+.kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-is); }
 .kapak-kol { position: absolute; z-index: 1; left: calc(50% - var(--kol) * 0.46); top: 5.2rem; width: var(--kol); }
 .kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(33vw, 25svh); color: var(--color-is); }
 @media (min-width: 48rem) { .kapak { --alt: 7rem; } }
 @media (min-aspect-ratio: 1/1) {
   .kapak { --alt: 7rem; }
   .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 2vw) / 5.8, 54svh); display: flex; align-items: center; justify-content: center; }
-  .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-turuncu); }
+  .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-is); }
   .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -1vw; }
   .kapak-kol img { position: absolute; top: 1.2rem; left: 0; width: 100%; max-width: none; }
   .kapak-bir, .kapak-iki { z-index: auto; }
@@ -96,13 +97,13 @@
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--d) * 2) 100%;
 }
 
-.harita { background: #fff; }
-.h-dis { stroke: #e6e8eb; }
+.harita { background: var(--color-krem); }
+.h-dis { stroke: var(--color-cizgi); }
 .h-ic { fill: var(--color-sis); }
-.h-yol { stroke: #fff; }
+.h-yol { stroke: var(--color-krem); }
 .h-park { fill: #dcdfe3; }
-.h-sinir { stroke: var(--color-turuncu); }
-.h-etiket { font: 600 23px var(--font-sans); fill: var(--color-is); stroke: #fff; stroke-width: 6px; paint-order: stroke; }
+.h-sinir { stroke: var(--color-is); }
+.h-etiket { font: 600 23px var(--font-sans); fill: var(--color-is); stroke: var(--color-krem); stroke-width: 6px; paint-order: stroke; }
 
 .kaydirma-gizli { scrollbar-width: none; }
 .kaydirma-gizli::-webkit-scrollbar { display: none; }
