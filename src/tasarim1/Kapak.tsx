@@ -15,21 +15,21 @@ const harfler = (s: string) => [...s].map((h, i) => <span key={i} className="har
 export function Kapak() {
   const kok = useRef<HTMLElement>(null)
   const kol = useRef<HTMLImageElement>(null)
-  const kopya = useRef<HTMLSpanElement>(null)
-
-  // BERBER'in açık renk kopyası yalnız kolun üstünde görünür: maske, kol her kare neredeyse oraya taşınır.
+  // Harflerin açık renk kopyası yalnız kol ve makasın üstünde görünür: maske, kol her kare neredeyse oraya taşınır.
   useEffect(() => {
-    let onceki = ""
+    const kopyalar = kok.current!.querySelectorAll<HTMLElement>(".kapak-kopya")
     const hizala = () => {
       const a = kol.current!.getBoundingClientRect()
       if (a.bottom < 0) return
-      const k = kopya.current!.getBoundingClientRect()
-      const yeni = `${a.width}px ${a.height}px|${a.left - k.left}px ${a.top - k.top}px`
-      if (yeni === onceki) return
-      onceki = yeni
-      const [boy, yer] = yeni.split("|")
-      kopya.current!.style.maskSize = boy
-      kopya.current!.style.maskPosition = yer
+      for (const kopya of kopyalar) {
+        const k = kopya.getBoundingClientRect()
+        const yeni = `${a.width}px ${a.height}px|${a.left - k.left}px ${a.top - k.top}px`
+        if (yeni === kopya.dataset.maske) continue
+        kopya.dataset.maske = yeni
+        const [boy, yer] = yeni.split("|")
+        kopya.style.maskSize = boy
+        kopya.style.maskPosition = yer
+      }
     }
     gsap.ticker.add(hizala)
     return () => gsap.ticker.remove(hizala)
@@ -54,6 +54,11 @@ export function Kapak() {
   )
 
   const maske = { maskImage: `url(${KAPAK_FOTO})`, WebkitMaskImage: `url(${KAPAK_FOTO})` }
+  const acikKopya = (soz: string) => (
+    <span className="kapak-kopya" style={maske}>
+      {[...soz].map((h, i) => <span key={i} className="inline-block">{h}</span>)}
+    </span>
+  )
 
   return (
     <section id="acilis" ref={kok}>
@@ -63,20 +68,19 @@ export function Kapak() {
       <div className="kapak" aria-hidden="true">
         <Duvar />
         <div className="kapak-sahne">
-          <span className="kapak-bir">{harfler("İLBEYLİ")}</span>
+          <span className="kapak-bir">
+            {harfler("İLBEYLİ")}
+            {acikKopya("İLBEYLİ")}
+          </span>
           <div className="kapak-kol">
             <div className="kapak-kol-ic">
               <img ref={kol} src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
               <span className="kol-hacim" style={maske} />
-              <span className="kol-huzme" style={maske} />
-              <span className="kol-parilti" style={maske} />
             </div>
           </div>
           <span className="kapak-iki">
             {harfler("BERBER")}
-            <span ref={kopya} className="kapak-kopya" style={maske}>
-              {[..."BERBER"].map((h, i) => <span key={i} className="inline-block">{h}</span>)}
-            </span>
+            {acikKopya("BERBER")}
           </span>
         </div>
       </div>
