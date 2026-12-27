@@ -83,7 +83,7 @@
   --dal-1: url("./golge/dal-1.webp");
   position: absolute; inset: 0; isolation: isolate; overflow: hidden; background: #cbc2b0;
 }
-.duvar-ufuk { --gunes: rgb(255 228 186 / 0.95); }
+.duvar-ufuk { --gunes: rgb(255 243 222 / 0.95); }
 .duvar-doku { position: absolute; inset: 0; background: var(--siva); background-size: 256px; mix-blend-mode: soft-light; }
 .pencere { position: absolute; top: 3.5rem; bottom: 0; left: 50%; width: min(24rem, 92%); translate: -50% 0; transform: skewX(var(--egim)); }
 .pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(4px); }
