@@ -92,8 +92,8 @@
 .dark .afis { --murekkep-zemin: #1c1f1a; }
 .afis-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 900; }
 .afis-ust { position: absolute; top: 1.1rem; left: 1rem; right: 1rem; }
-.kesik-ust { clip-path: polygon(-5% -20%, 105% -20%, 105% 51%, -5% 71%); translate: -0.3rem -0.4rem; }
-.kesik-alt { position: absolute; inset: 0; clip-path: polygon(-5% 71%, 105% 51%, 105% 120%, -5% 120%); translate: 0.15rem 0.15rem; }
+.kesik-ust { clip-path: polygon(-5% -20%, 105% -20%, 105% 51%, -5% 71%); translate: -0.55rem -0.55rem; }
+.kesik-alt { position: absolute; inset: 0; clip-path: polygon(-5% 71%, 105% 51%, 105% 120%, -5% 120%); translate: 0.3rem 0.2rem; }
 .kesik-cizgi { position: absolute; inset: 0 -1rem; width: calc(100% + 2rem); height: 100%; overflow: visible; }
 .kesik-cizgi line { stroke: var(--yosun-acik); stroke-width: 1.5px; stroke-dasharray: 5 6; }
 .afis-el { position: absolute; z-index: 1; top: 19%; left: 50%; height: 90%; width: auto; max-width: none; translate: -42% 0; }
