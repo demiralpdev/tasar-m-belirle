@@ -4,7 +4,15 @@ import { Button } from "@/components/ui/button"
 import { CALISMA, DUKKAN, KAPAK_FOTO } from "@/data/dukkan"
 import { gunes } from "@/lib/gunes"
 import { acikMi, istanbulAn, saatYaz } from "@/lib/randevu"
-import dal from "./dal.webp"
+
+/** Kelime, afişin enini tam dolduracak biçimde dizilir. */
+function Kelime({ yazi, className }: { yazi: string; className: string }) {
+  return (
+    <svg viewBox="0 0 1000 350" className={`afis-kelime ${className}`}>
+      <text x="0" y="344" textLength="1000" lengthAdjust="spacingAndGlyphs">{yazi}</text>
+    </svg>
+  )
+}
 
 function useSimdi() {
   const [simdi, setSimdi] = useState(() => new Date())
@@ -15,7 +23,7 @@ function useSimdi() {
   return simdi
 }
 
-/** Pencereden giren ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
+/** Afişteki ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
 function isik(simdi: Date) {
   const an = istanbulAn(simdi)
   const { dogus, batis } = gunes(an.iso)
@@ -35,15 +43,20 @@ export function Kapak() {
     <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-24">
       <h1 className="sr-only">{DUKKAN.ad}</h1>
       <div className="mx-auto grid max-w-5xl gap-x-14 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
-        {/* Kemerli pencere: isim elin arkasından geçer, soyadı önünde durur. */}
-        <div aria-hidden="true" className={`kemer kemer-${vakit} md:order-2`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
-          <img src={dal} alt="" className="dal" style={{ rotate: `${(x - 50) / 4}deg` }} />
-          <span className="kemer-ust">İlbeyli</span>
-          <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="kemer-el el-gelis foto" />
-          <span className="kemer-alt">Berber</span>
+        {/* Afiş: makas ismi ortasından keser, el iki kelimenin arasından yükselir. */}
+        <div aria-hidden="true" className={`afis afis-${vakit} md:order-2`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
+          <div className="afis-ust">
+            <Kelime yazi="İLBEYLİ" className="kesik-ust" />
+            <Kelime yazi="İLBEYLİ" className="kesik-alt" />
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="kesik-cizgi">
+              <line x1="0" y1="70" x2="100" y2="52" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </div>
+          <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="afis-el el-gelis foto" />
+          <Kelime yazi="BERBER" className="afis-alt" />
         </div>
         <div className="mt-4 px-1 md:order-1 md:mt-0 md:pb-6">
-          <p className="hidden font-baslik text-6xl leading-[1.02] md:block">Saç ve sakal, mahallende.</p>
+          <p className="hidden font-baslik text-7xl leading-[0.95] font-extrabold md:block">Saç ve sakal, mahallende.</p>
           <p className="hidden text-lg text-soluk md:mt-4 md:block">{DUKKAN.mahalle}, {DUKKAN.ilce}</p>
           <div className="hidden gap-2 md:mt-7 md:mb-7 md:flex">
             <Button asChild className="h-12 px-6 text-[0.95rem] font-semibold"><a href="#randevu">Randevu al</a></Button>

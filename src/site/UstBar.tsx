@@ -21,7 +21,7 @@ export function UstBar() {
       <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-4 bg-zemin/85 px-4 backdrop-blur-md md:px-10">
         <a href="#" aria-label={`${DUKKAN.ad}, sayfa başı`} className="flex h-11 items-center gap-2">
           <Makas className="h-7" />
-          <span className="font-baslik text-xl font-medium">{DUKKAN.ad}</span>
+          <span className="font-baslik text-2xl font-extrabold">{DUKKAN.ad}</span>
         </a>
         <div className="flex items-center gap-6">
           <nav aria-label="Kısayollar" className="hidden items-center gap-6 text-sm font-medium md:flex">

@@ -45,9 +45,9 @@ function Yaprak({ gun, sira, kopan, bitince }: { gun: Gun; sira: number; kopan?:
   const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : `${sira} gün sonra`
   return (
     <div className={kopan ? "yaprak yaprak-kopan" : "yaprak"} onAnimationEnd={bitince}>
-      <span className="text-center font-baslik text-[6.5rem] leading-none font-light tabular-nums">{gun.no}</span>
+      <span className="text-center font-baslik text-[7.5rem] leading-none font-black tabular-nums">{gun.no}</span>
       <span className="min-w-0">
-        <span className="block font-baslik text-3xl leading-tight">{haftaGunu}</span>
+        <span className="block font-baslik text-4xl leading-none font-extrabold">{haftaGunu}</span>
         <span className="mt-0.5 block text-sm font-semibold text-yosun">{yakin}</span>
         <span className="mt-2 block border-t border-cizgi pt-2 text-xs leading-relaxed text-soluk tabular-nums">
           Gün doğumu {saatYaz(dogus)}
@@ -72,7 +72,7 @@ function GunSec({ r }: { r: R }) {
     <div className="takvim">
       <div className="takvim-cilt">
         <span aria-hidden="true" className="takvim-halka" />
-        <p className="font-baslik text-lg" aria-live="polite">{ay} {r.gun.iso.slice(0, 4)}</p>
+        <p className="font-baslik text-2xl font-bold" aria-live="polite">{ay} {r.gun.iso.slice(0, 4)}</p>
         <span aria-hidden="true" className="takvim-halka" />
       </div>
       <div className="relative" aria-hidden="true">
@@ -89,7 +89,7 @@ function GunSec({ r }: { r: R }) {
             className="group grid h-16 min-w-0 cursor-pointer content-center justify-items-center rounded-t-md rounded-b-xl bg-gomme transition-[translate,background-color] duration-200 data-[state=checked]:-translate-y-1 data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin motion-reduce:transition-none"
           >
             <span className="text-[0.7rem] text-soluk group-data-[state=checked]:text-zemin/75">{g.kisa}</span>
-            <span className="font-baslik text-xl leading-tight tabular-nums">{g.no}</span>
+            <span className="font-baslik text-2xl leading-tight font-bold tabular-nums">{g.no}</span>
           </RadioGroup.Item>
         ))}
       </RadioGroup.Root>
@@ -160,7 +160,7 @@ export function Randevu() {
   return (
     <section id="randevu" aria-labelledby="randevu-baslik" className="px-4 pt-12 pb-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-5xl">
-        <h2 id="randevu-baslik" className="text-4xl md:text-5xl">Sıranı ayır.</h2>
+        <h2 id="randevu-baslik" className="text-6xl md:text-7xl">Sıranı ayır.</h2>
         <form onSubmit={gonder} noValidate className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <div className="grid min-w-0 gap-7">
             <Bolum ad="Ne yapılacak?">
@@ -197,7 +197,7 @@ export function Randevu() {
           </div>
 
           <div className={`${kart} self-start p-5 lg:sticky lg:top-24`}>
-            <p className="font-baslik text-xl">Randevun</p>
+            <p className="font-baslik text-3xl font-extrabold">Randevun</p>
             <dl className="mt-2 border-b border-cizgi pb-2">
               <Satir ad="İşlem" deger={r.hizmet.ad} />
               <Satir ad="Gün" deger={r.gun.uzun} />
@@ -206,7 +206,7 @@ export function Randevu() {
             </dl>
             <p className="flex items-baseline justify-between py-3">
               <span className="text-sm text-soluk">Tutar</span>
-              <span className="font-baslik text-2xl tabular-nums">{r.hizmet.fiyat} ₺</span>
+              <span className="font-baslik text-4xl font-extrabold tabular-nums">{r.hizmet.fiyat} ₺</span>
             </p>
             <Button type="submit" className="h-12 w-full cursor-pointer text-[0.95rem] font-semibold">
               <MessageCircle aria-hidden="true" /> WhatsApp’tan gönder

@@ -12,7 +12,7 @@ export function Dukkan() {
       <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2 md:items-center md:gap-12">
         <img src={DUKKAN_FOTO} alt="Tuğla duvarlı berber dükkânında üç koltuk" loading="lazy" className="foto aspect-4/3 w-full rounded-t-[9rem] rounded-b-3xl object-cover" />
         <div>
-          <h2 id="dukkan-baslik" className="text-3xl md:text-4xl">Sabah 8’den akşam 11’e kadar.</h2>
+          <h2 id="dukkan-baslik" className="text-4xl md:text-5xl">Sabah 8’den akşam 11’e kadar.</h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-soluk">Yunus Emre Mahallesi’ndeyiz. Randevunu buradan seç, WhatsApp’tan gönder.</p>
           {TEMSILI_FOTOGRAF && <p className="mt-3 text-xs text-soluk">Fotoğraf temsilîdir.</p>}
         </div>
@@ -26,7 +26,7 @@ export function Galeri() {
   const [acik, setAcik] = useState(0)
   return (
     <section aria-labelledby="galeri-baslik" className="py-14 md:py-20">
-      <h2 id="galeri-baslik" className="px-4 text-3xl md:px-10 md:text-4xl">Makas, tarak, ustura.</h2>
+      <h2 id="galeri-baslik" className="px-4 text-4xl md:px-10 md:text-5xl">Makas, tarak, ustura.</h2>
       <ul data-lenis-prevent-horizontal className="kaydirma-gizli mt-6 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 md:h-96 md:overflow-visible md:px-10">
         {GALERI.map((f, i) => (
           <li
@@ -48,12 +48,12 @@ export function Konum() {
     <section id="iletisim" aria-labelledby="iletisim-baslik" className="px-4 pt-4 pb-16 md:px-10 md:pb-24">
       <div className="mx-auto grid max-w-5xl gap-8 *:min-w-0 md:grid-cols-2 md:items-center md:gap-12">
         <div>
-          <h2 id="iletisim-baslik" className="text-3xl md:text-4xl">Mahallendeyiz.</h2>
+          <h2 id="iletisim-baslik" className="text-4xl md:text-5xl">Mahallendeyiz.</h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-soluk">
             {DUKKAN.mahalle}, {DUKKAN.ilce}
             <span className="block">{saatYaz(CALISMA.acilis)} – {saatYaz(CALISMA.kapanis)}</span>
           </p>
-          <a href={`tel:${DUKKAN.telefon}`} className="mt-4 inline-block py-1 font-baslik text-3xl whitespace-nowrap tabular-nums">
+          <a href={`tel:${DUKKAN.telefon}`} className="mt-4 inline-block py-1 font-baslik text-4xl font-extrabold whitespace-nowrap tabular-nums">
             {DUKKAN.telefonYazi}
           </a>
           <div className="mt-4 flex gap-2">
@@ -74,7 +74,7 @@ export function Konum() {
 export function Altlik() {
   return (
     <footer className="border-t border-cizgi px-4 pt-10 pb-28 text-center md:px-10 md:pb-10">
-      <p className="font-baslik text-3xl">Sıhhatler olsun.</p>
+      <p className="font-baslik text-5xl font-black">Sıhhatler olsun.</p>
       <p className="mt-4 flex items-center justify-center gap-2 text-sm text-soluk">
         <Makas className="h-6 text-murekkep" />
         <span>{DUKKAN.ad}, {DUKKAN.ilce}</span>
