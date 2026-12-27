@@ -9,7 +9,7 @@ import { Kelime } from "./Kapak"
 
 /** Çapraz geçen iki şerit. */
 export function Seritler() {
-  const sozler = ["Saç", "Sakal", "Yıkama", `${saatYaz(CALISMA.acilis)} – ${saatYaz(CALISMA.kapanis)}`, DUKKAN.mahalle]
+  const sozler = [`${saatYaz(CALISMA.acilis)} – ${saatYaz(CALISMA.kapanis)}`, "Saç", "Sakal", "Yıkama", DUKKAN.mahalle]
   const serit = (sinif: string, sira: string[]) => (
     <p className={`serit ${sinif}`}>
       {sira.map((soz) => (

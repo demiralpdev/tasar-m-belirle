@@ -152,7 +152,7 @@ export function Randevu() {
   }
 
   return (
-    <section id="randevu" aria-labelledby="randevu-baslik" className="px-4 pt-12 pb-16 md:px-10 md:py-24">
+    <section id="randevu" aria-labelledby="randevu-baslik" className="px-4 pt-6 pb-14 md:px-10 md:py-24">
       <div className="mx-auto max-w-5xl">
         <h2 id="randevu-baslik" className="text-6xl md:text-7xl">Sıranı ayır.</h2>
         <form onSubmit={gonder} noValidate className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
