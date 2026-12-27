@@ -23,7 +23,7 @@ function Durum() {
 export function Kapak() {
   return (
     <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-22">
-      <div className="relative isolate mx-auto h-[min(24rem,48svh)] max-w-5xl min-h-72 overflow-hidden rounded-3xl bg-gomme md:h-[min(34rem,70svh)]">
+      <div className="relative isolate mx-auto h-[min(20rem,42svh)] max-w-5xl min-h-64 overflow-hidden rounded-3xl bg-gomme md:h-[min(34rem,70svh)]">
         <img src={dal} alt="" aria-hidden="true" className="dal pointer-events-none absolute -top-6 -right-8 w-4/5 max-w-120" />
         {/* Bileğin kesik ucu panelin altından taşar, görünmez. */}
         <img
