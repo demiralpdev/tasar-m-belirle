@@ -170,6 +170,8 @@
 /* Kâğıt ve taş yüzeyler de aynı dokuyu taşır. */
 .kagit { background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
 
+.dark .kagit, .dark .takvim, .dark .baski { background-image: linear-gradient(rgb(29 28 26 / 0.7), rgb(29 28 26 / 0.7)), var(--siva); background-blend-mode: normal, soft-light; }
+
 /* Sayfa sonunda aynı dalın gölgesi ismin üstüne düşer. */
 .son { position: relative; isolation: isolate; overflow: hidden; }
 .son::after { content: ""; position: absolute; top: 0; right: -2rem; width: min(20rem, 70%); aspect-ratio: 620 / 700; pointer-events: none; background: rgb(48 38 26 / 0.24); mask: var(--dal-2) top right / contain no-repeat; filter: blur(2px); }
