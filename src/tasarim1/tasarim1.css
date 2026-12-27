@@ -48,7 +48,7 @@
 .kapak-bir, .kapak-iki { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-dev); font-weight: 900; line-height: 0.8; white-space: nowrap; }
 .kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-turuncu); }
 .kapak-kol { position: absolute; z-index: 1; left: calc(50% - var(--kol) * 0.46); top: 5.2rem; width: var(--kol); }
-.kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(36vw, 25svh); color: var(--color-is); }
+.kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(33vw, 25svh); color: var(--color-is); }
 @media (min-width: 48rem) { .kapak { --alt: 7rem; } }
 @media (min-aspect-ratio: 1/1) {
   .kapak { --alt: 7rem; }
