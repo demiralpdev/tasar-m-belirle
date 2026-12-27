@@ -111,7 +111,8 @@
 .pencere { position: absolute; top: 3.5rem; bottom: 1rem; left: 50%; width: min(25rem, 92%); translate: -50% 0; transform: skewX(var(--egim)); pointer-events: none; }
 .pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(5px); }
 .duvar-ufuk .pencere { --gunes: rgb(255 228 190 / 0.9); }
-.pencere.huzme { z-index: 20; mix-blend-mode: soft-light; }
+.pencere.huzme { z-index: 20; mix-blend-mode: soft-light; translate: -50% 0; }
+.huzme svg { opacity: 0.65; }
 .lamba {
   display: none; position: absolute; inset: 0; pointer-events: none; filter: blur(14px);
   background: conic-gradient(from 148deg at 50% -6%, transparent 0deg, var(--gunes) 22deg, var(--gunes) 42deg, transparent 64deg);
@@ -124,8 +125,9 @@
 .dark .duvar-gece .lamba { --gunes: rgb(255 228 190 / 0.2); }
 
 .dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; pointer-events: none; background: rgb(48 38 26 / 0.42); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); z-index: 15; mix-blend-mode: multiply; }
-.dal-sol { left: -3rem; transform-origin: 0 0; scale: 1 1; }
-.dal-sag { right: -3rem; transform-origin: 100% 0; scale: -1 1; }
+.dal { transform-origin: 50% 0; }
+.dal-sol { left: -2rem; }
+.dal-sag { right: -2rem; scale: -1 1; }
 .dark .dal { background: rgb(0 0 0 / 0.75); }
 
 .toz { position: absolute; inset: 4rem 15% 3rem; z-index: 21; pointer-events: none; }
@@ -166,7 +168,7 @@
 .kagit { background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
 
 /* Sayfa sonunda aynı dalın gölgesi ismin üstüne düşer. */
-.son { position: relative; isolation: isolate; }
+.son { position: relative; isolation: isolate; overflow: hidden; }
 .son::after { content: ""; position: absolute; top: 0; right: -2rem; width: min(20rem, 70%); aspect-ratio: 620 / 700; pointer-events: none; background: rgb(48 38 26 / 0.24); mask: var(--dal-2) top right / contain no-repeat; filter: blur(2px); }
 .dark .son::after { background: rgb(0 0 0 / 0.7); }
 

@@ -107,7 +107,7 @@ export function Kapak() {
               <a href={`tel:${DUKKAN.telefon}`}><Phone aria-hidden="true" /> Ara</a>
             </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+          <div className="relative z-30 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
             <p className="flex items-center gap-2 font-medium">
               <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "bg-vurgu" : "bg-soluk/50"}`} />
               {acik ? `Şu an açık, ${saatYaz(CALISMA.kapanis)}’e kadar` : `Şu an kapalı, ${saatYaz(CALISMA.acilis)}’de açılır`}
