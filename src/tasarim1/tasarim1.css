@@ -66,6 +66,7 @@
   .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -1vw; }
   .kapak-kol-ic { position: absolute; top: 1.2rem; left: 0; width: 100%; }
   .kapak-bir, .kapak-iki { position: relative; z-index: 2; }
+  .kapak-bir { top: auto; }
 }
 
 /* Elin ve harflerin sabit gölgesi; pencere ışığı yalnız arka plandadır. */
