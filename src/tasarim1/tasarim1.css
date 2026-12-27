@@ -50,6 +50,14 @@
 .kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-is); }
 .kapak-kol { position: absolute; z-index: 1; left: calc(50% - var(--kol) * 0.46); top: 5.2rem; width: var(--kol); }
 .kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(33vw, 25svh); color: var(--color-is); }
+/* Telefonda kapak ekranın tamamını kaplamaz: yazılar ve el küçük durur, altındaki fiyatlar da görünür. */
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .kapak { --h: min(32rem, 100svh - 11rem); }
+  .kapak-sahne { --kol: calc((var(--h) - 4.4rem) / 2.294); }
+  .kapak-bir, .kapak-kol { top: 4.6rem; }
+  .kapak-bir, .kapak-iki { font-size: min(25vw, 15svh); }
+  .kapak-iki { bottom: 1rem; }
+}
 @media (min-width: 48rem) { .kapak { --alt: 7rem; } }
 @media (min-aspect-ratio: 1/1) {
   .kapak { --alt: 7rem; }
