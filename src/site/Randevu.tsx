@@ -1,0 +1,196 @@
+import { useRef, useState, type FormEvent, type ReactNode } from "react"
+import { RadioGroup, Tabs } from "radix-ui"
+import { MessageCircle } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { DUKKAN, HIZMETLER } from "@/data/dukkan"
+import { ayBasligi, saatYaz, waBaglantisi } from "@/lib/randevu"
+import { useRandevu, type Randevu as R } from "@/lib/useRandevu"
+
+const baslik = "mb-2.5 text-[0.95rem] font-semibold"
+const kart = "rounded-2xl bg-yuzey shadow-kart"
+
+function Bolum({ ad, children }: { ad: string; children: ReactNode }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className={baslik}>{ad}</legend>
+      {children}
+    </fieldset>
+  )
+}
+
+function Uyari({ id, children }: { id?: string; children: string }) {
+  return <p id={id} role="alert" className="my-2 text-sm font-medium text-hata empty:hidden">{children}</p>
+}
+
+function HizmetSec({ r }: { r: R }) {
+  return (
+    <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className={`${kart} divide-y divide-cizgi px-4`}>
+      {HIZMETLER.map((h) => (
+        <RadioGroup.Item key={h.id} value={h.id} className="group flex h-14 w-full cursor-pointer items-center gap-3 text-left">
+          <span aria-hidden="true" className="grid size-5 flex-none place-items-center rounded-full border border-soluk/50 group-data-[state=checked]:border-[6px] group-data-[state=checked]:border-murekkep" />
+          <span className="flex-1 text-[0.95rem] font-medium">{h.ad}</span>
+          <span className="text-[0.95rem] font-semibold whitespace-nowrap tabular-nums">{h.fiyat} ₺</span>
+        </RadioGroup.Item>
+      ))}
+    </RadioGroup.Root>
+  )
+}
+
+/** Yedi günlük takvim: seçili gün mürekkep dolu kapsül, bugün yosun noktalı. */
+function GunSec({ r }: { r: R }) {
+  return (
+    <div className={`${kart} px-2 pt-3 pb-2`}>
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3 px-2 pb-2.5" aria-live="polite">
+        <span className="font-baslik text-lg">{ayBasligi(r.gunListesi)}</span>
+        <span className="text-xs text-soluk">{r.gun.uzun}</span>
+      </p>
+      <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={r.gunSec} className="grid grid-cols-7">
+        {r.gunListesi.map((g) => (
+          <RadioGroup.Item
+            key={g.iso}
+            value={g.iso}
+            aria-label={`${g.kisa}, ${g.uzun}`}
+            className="group mx-auto grid h-18 w-full max-w-12 cursor-pointer content-center justify-items-center gap-0.5 rounded-full transition-colors hover:bg-gomme data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin"
+          >
+            <span className="text-[0.7rem] text-soluk group-data-[state=checked]:text-zemin/75">{g.kisa}</span>
+            <span className="font-baslik text-xl leading-tight tabular-nums">{g.no}</span>
+            <span aria-hidden="true" className={`size-1 rounded-full ${g.kisa === "Bugün" ? "bg-yosun" : ""}`} />
+          </RadioGroup.Item>
+        ))}
+      </RadioGroup.Root>
+    </div>
+  )
+}
+
+/** Saatler gerçek saate bağlıdır: geçen saatler ve boşalan dilimler kapanır. */
+function SaatSec({ r }: { r: R }) {
+  const [secilen, setSecilen] = useState("")
+  const acik = r.dilimListesi.filter((d) => d.saatler.length)
+  const dilim = acik.find((d) => d.id === secilen) ?? acik[0]
+  return (
+    <Tabs.Root value={dilim.id} onValueChange={setSecilen}>
+      <Tabs.List className="grid h-11 grid-cols-3 gap-1 rounded-xl bg-gomme p-1">
+        {r.dilimListesi.map((d) => (
+          <Tabs.Trigger
+            key={d.id}
+            value={d.id}
+            disabled={!d.saatler.length}
+            className="cursor-pointer rounded-lg text-sm font-medium whitespace-nowrap text-soluk disabled:cursor-default disabled:opacity-45 data-[state=active]:bg-yuzey data-[state=active]:text-murekkep data-[state=active]:shadow-sm max-[22rem]:text-xs"
+          >
+            {d.ad}
+          </Tabs.Trigger>
+        ))}
+      </Tabs.List>
+      <RadioGroup.Root aria-label="Randevu saati" value={r.saat === null ? "" : String(r.saat)} onValueChange={(v) => r.saatSec(Number(v))}>
+        {acik.map((d) => (
+          <Tabs.Content key={d.id} value={d.id} tabIndex={-1} className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6">
+            {d.saatler.map((s) => (
+              <RadioGroup.Item
+                key={s}
+                value={String(s)}
+                className="h-11 cursor-pointer rounded-xl border border-cizgi bg-yuzey text-[0.95rem] font-medium tabular-nums transition-colors hover:border-soluk data-[state=checked]:border-murekkep data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin"
+              >
+                {saatYaz(s)}
+              </RadioGroup.Item>
+            ))}
+          </Tabs.Content>
+        ))}
+      </RadioGroup.Root>
+    </Tabs.Root>
+  )
+}
+
+function Satir({ ad, deger }: { ad: string; deger: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 py-1.5">
+      <dt className="text-sm text-soluk">{ad}</dt>
+      <dd className="min-w-0 text-right text-sm font-medium break-words">{deger || "—"}</dd>
+    </div>
+  )
+}
+
+export function Randevu() {
+  const r = useRandevu()
+  const saatRef = useRef<HTMLDivElement>(null)
+  const adRef = useRef<HTMLInputElement>(null)
+
+  function gonder(e: FormEvent) {
+    e.preventDefault()
+    const eksik = r.gonder()
+    const hedef = eksik === "saat" ? saatRef.current?.querySelector<HTMLElement>("[role=radio]") : eksik === "ad" ? adRef.current : null
+    hedef?.focus({ preventScroll: true })
+    ;(eksik === "saat" ? saatRef.current : hedef)?.scrollIntoView({ block: "center" })
+  }
+
+  return (
+    <section id="randevu" aria-labelledby="randevu-baslik" className="px-4 pt-12 pb-16 md:px-10 md:py-24">
+      <div className="mx-auto max-w-5xl">
+        <h2 id="randevu-baslik" className="text-4xl md:text-5xl">Sıranı ayır.</h2>
+        <form onSubmit={gonder} noValidate className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+          <div className="grid min-w-0 gap-7">
+            <Bolum ad="Ne yapılacak?">
+              <HizmetSec r={r} />
+              <p className="mt-2.5 text-sm text-soluk">
+                Başka bir işlem mi?{" "}
+                <a className="font-medium text-murekkep underline underline-offset-4" href={waBaglantisi(`Merhaba ${DUKKAN.ad}, bir işlem için fiyat sormak istiyorum.`)} target="_blank" rel="noopener noreferrer">
+                  WhatsApp’tan sor
+                </a>
+              </p>
+            </Bolum>
+
+            <Bolum ad="Hangi gün?">
+              <GunSec r={r} />
+            </Bolum>
+
+            <Bolum ad="Saat kaçta?">
+              <div ref={saatRef}>
+                <Uyari>{r.saatUyarisi}</Uyari>
+                <SaatSec r={r} />
+              </div>
+            </Bolum>
+
+            <div>
+              <Label htmlFor="ad" className={baslik}>Adın ne?</Label>
+              <Input
+                ref={adRef} id="ad" name="ad" autoComplete="name" enterKeyHint="send" maxLength={60}
+                value={r.ad} onChange={(e) => r.adYaz(e.target.value)} placeholder="Ad soyad"
+                aria-invalid={r.adUyarisi ? true : undefined} aria-describedby="ad-uyari"
+                className="h-12 bg-yuzey px-4 text-base md:text-base dark:bg-yuzey"
+              />
+              <Uyari id="ad-uyari">{r.adUyarisi}</Uyari>
+            </div>
+          </div>
+
+          <div className={`${kart} self-start p-5 lg:sticky lg:top-24`}>
+            <p className="font-baslik text-xl">Randevun</p>
+            <dl className="mt-2 border-b border-cizgi pb-2">
+              <Satir ad="İşlem" deger={r.hizmet.ad} />
+              <Satir ad="Gün" deger={r.gun.uzun} />
+              <Satir ad="Saat" deger={r.saat === null ? "" : saatYaz(r.saat)} />
+              <Satir ad="Ad" deger={r.ad.trim()} />
+            </dl>
+            <p className="flex items-baseline justify-between py-3">
+              <span className="text-sm text-soluk">Tutar</span>
+              <span className="font-baslik text-2xl tabular-nums">{r.hizmet.fiyat} ₺</span>
+            </p>
+            <Button type="submit" className="h-12 w-full cursor-pointer text-[0.95rem] font-semibold">
+              <MessageCircle aria-hidden="true" /> WhatsApp’tan gönder
+            </Button>
+            <p className="mt-3 text-xs leading-relaxed text-soluk" aria-live="polite">
+              {r.gonderilen ? (
+                <>
+                  Mesajı WhatsApp’ta göndermeyi unutma.{" "}
+                  <a href={r.gonderilen} target="_blank" rel="noopener noreferrer" className="font-medium text-murekkep underline">Açılmadıysa buraya dokun.</a>
+                </>
+              ) : (
+                <>Randevun, {DUKKAN.ad} WhatsApp’tan onaylayınca kesinleşir.</>
+              )}
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  )
+}

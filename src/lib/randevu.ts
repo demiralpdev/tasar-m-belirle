@@ -59,6 +59,21 @@ export function gunler(simdi: Date, adet = 7): Gun[] {
   })
 }
 
+export function acikMi(simdi: Date): boolean {
+  const { dakika } = istanbulAn(simdi)
+  return dakika >= CALISMA.acilis && dakika < CALISMA.kapanis
+}
+
+/** Takvimin başlığı: gösterilen günlerin ayı ya da ayları. */
+export function ayBasligi(liste: Gun[]): string {
+  const ay = (g: Gun) => bicim(g.iso, { month: "long" })
+  const yil = (g: Gun) => g.iso.slice(0, 4)
+  const ilk = liste[0]
+  const son = liste[liste.length - 1]
+  if (yil(ilk) !== yil(son)) return `${ay(ilk)} ${yil(ilk)} – ${ay(son)} ${yil(son)}`
+  return ay(ilk) === ay(son) ? `${ay(ilk)} ${yil(ilk)}` : `${ay(ilk)} – ${ay(son)} ${yil(son)}`
+}
+
 // Seçilen gün ya da saat artık geçerli değilse saati düşürür; sessizce başka güne taşımaz.
 export function secimiCoz(simdi: Date, gunSecimi: string, saatSecimi: number | null) {
   const an = istanbulAn(simdi)

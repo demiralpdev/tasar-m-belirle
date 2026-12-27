@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { HIZMETLER } from "@/data/dukkan"
-import { dilimler, randevuMesaji, secimiCoz, waBaglantisi } from "@/lib/randevu"
+import { acikMi, dilimler, randevuMesaji, secimiCoz, waBaglantisi } from "@/lib/randevu"
 
 type Alan = "saat" | "ad"
 
-/** Randevu seçimi ve gönderimi. İki tasarım da aynı mantığı kullanır. */
+/** Randevu seçimi ve gönderimi. Görünüşten bağımsızdır. */
 export function useRandevu() {
   const [simdi, setSimdi] = useState(() => new Date())
   const [hizmetId, setHizmetId] = useState(HIZMETLER[0].id)
@@ -51,6 +51,7 @@ export function useRandevu() {
   return {
     hizmet, gunListesi, gun, saat, ad, gonderilen, gonder,
     dilimListesi: dilimler(gun.iso, an),
+    acik: acikMi(simdi),
     saatUyarisi: dustu ? "Seçtiğin saat artık uygun değil, yeniden seç." : hata === "saat" ? "Önce bir saat seç." : "",
     adUyarisi: hata === "ad" ? "Adını yaz." : "",
     hizmetSec: (id: string) => { setHizmetId(id); degisti() },

@@ -5,7 +5,7 @@ import { Altlik, Dukkan, Galeri, Konum } from "./Bolumler"
 import { Kapak } from "./Kapak"
 import { Randevu } from "./Randevu"
 import { UstBar } from "./UstBar"
-import "./tasarim1.css"
+import "./site.css"
 
 createRoot(document.getElementById("root")!).render(
   <MotionConfig reducedMotion="user">
