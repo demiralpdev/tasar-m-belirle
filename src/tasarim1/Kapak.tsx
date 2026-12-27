@@ -68,6 +68,7 @@ export function Kapak() {
             <div className="kapak-kol-ic">
               <img ref={kol} src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
               <span className="kol-hacim" style={maske} />
+              <span className="kol-huzme" style={maske} />
               <span className="kol-parilti" style={maske} />
             </div>
           </div>

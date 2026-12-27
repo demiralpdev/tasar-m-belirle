@@ -12,10 +12,7 @@ function Pencere() {
   )
 }
 
-/**
- * Kapağın ışığı, İstanbul güneşine göre: arkada sıvalı duvar, dal gölgesi ve pencere ışığı;
- * önde aynı ışığın elin, makasın ve harflerin üstüne düşen payı.
- */
+/** Kapağın arkasındaki sıvalı duvar: İstanbul güneşine göre yatan pencere ışığı ve sallanan dal gölgesi. */
 export function Duvar() {
   const [simdi, setSimdi] = useState(() => new Date())
   useEffect(() => {
@@ -34,15 +31,10 @@ export function Duvar() {
   }, [yon, egim, gx, gy])
 
   return (
-    <>
-      <div aria-hidden="true" className={`duvar duvar-${vakit}`}>
-        <div className="duvar-doku" />
-        <Pencere />
-        <div className={`dal ${yon < 0 ? "dal-sol" : "dal-sag"}`} />
-      </div>
-      <div aria-hidden="true" className={`huzme duvar-${vakit}`}>
-        <Pencere />
-      </div>
-    </>
+    <div aria-hidden="true" className={`duvar duvar-${vakit}`}>
+      <div className="duvar-doku" />
+      <Pencere />
+      <div className={`dal ${yon < 0 ? "dal-sol" : "dal-sag"}`} />
+    </div>
   )
 }
