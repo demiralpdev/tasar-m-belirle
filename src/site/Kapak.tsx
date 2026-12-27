@@ -4,8 +4,8 @@ import gsap from "gsap"
 import { Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CALISMA, DUKKAN, KAPAK_FOTO } from "@/data/dukkan"
-import { gunes } from "@/lib/gunes"
-import { acikMi, istanbulAn, saatYaz } from "@/lib/randevu"
+import { isik } from "@/lib/isik"
+import { acikMi, saatYaz } from "@/lib/randevu"
 
 /** Kelime, bulunduğu yerin enini tam dolduracak biçimde dizilir. */
 export function Kelime({ yazi, className }: { yazi: string; className: string }) {
@@ -25,49 +25,78 @@ function useSimdi() {
   return simdi
 }
 
-/** Kapaktaki ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
-function isik(simdi: Date) {
-  const an = istanbulAn(simdi)
-  const { dogus, batis } = gunes(an.iso)
-  const oran = (an.dakika - dogus) / (batis - dogus)
-  const vakit = oran < 0 || oran > 1 ? "gece" : oran < 0.15 || oran > 0.85 ? "ufuk" : "gunduz"
-  const x = vakit === "gece" ? 76 : 8 + oran * 84
-  const y = vakit === "gece" ? 14 : 52 - Math.sin(oran * Math.PI) * 44
-  return { vakit, x, y }
+/** Pencereden içeri düşen ışık: iki sütun, üç sıra cam. */
+function Camlar() {
+  return (
+    <svg viewBox="0 0 200 300" preserveAspectRatio="none">
+      {[0, 1].flatMap((x) => [0, 1, 2].map((y) => <rect key={`${x}-${y}`} x={x * 106} y={y * 104} width="94" height="92" />))}
+    </svg>
+  )
 }
 
+/** Işıkta asılı duran toz; yerleri sabittir ki her açılışta aynı dursun. */
+const TOZ = [[32, 18, 0], [61, 26, 3], [45, 38, 7], [68, 47, 1], [28, 52, 5], [55, 61, 9], [39, 70, 2], [72, 33, 6], [50, 22, 8], [63, 72, 4]]
 export function Kapak() {
   const simdi = useSimdi()
   const acik = acikMi(simdi)
-  const { vakit, x, y } = isik(simdi)
-  const sahne = useRef<HTMLDivElement>(null)
+  const { vakit, yon, egim, gx, gy } = isik(simdi)
+  const bolum = useRef<HTMLElement>(null)
 
-  // Açılışta bir kez: isim yerine oturur, el makasla yükselir.
+  // Kartlar da aynı güneşe göre gölge düşürür.
+  useEffect(() => {
+    const kok = document.documentElement.style
+    kok.setProperty("--gx", `${gx}px`)
+    kok.setProperty("--gy", `${gy}px`)
+  }, [gx, gy])
+
+  // Açılışta bir kez: ışık içeri dolar, isim yerine oturur, el makasla yükselir.
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         gsap
-          .timeline({ defaults: { duration: 0.7, ease: "power3.out" } })
-          .from(".sahne-ust", { y: 18, opacity: 0 })
-          .from(".sahne-el", { y: 48, opacity: 0 }, "-=0.45")
-          .from(".sahne-alt", { y: 18, opacity: 0 }, "-=0.5")
+          .timeline({ defaults: { duration: 0.8, ease: "power3.out" } })
+          .from(".gun-isigi", { opacity: 0, duration: 1.8, ease: "power1.inOut" }, 0)
+          .from(".sahne-ust", { y: 18, opacity: 0 }, 0.1)
+          .from(".sahne-el", { y: 48, opacity: 0 }, 0.25)
+          .from(".sahne-alt", { y: 18, opacity: 0 }, 0.4)
       })
     },
-    { scope: sahne },
+    { scope: bolum },
   )
 
+  const fotograf = { maskImage: `url(${KAPAK_FOTO})`, WebkitMaskImage: `url(${KAPAK_FOTO})` }
+
   return (
-    <section id="acilis" className="relative px-4 pt-19 md:px-10 md:pt-24">
-      <div aria-hidden="true" className={`isik isik-${vakit}`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties} />
+    <section
+      ref={bolum}
+      id="acilis"
+      className={`duvar duvar-${vakit} px-4 pt-19 pb-3 md:px-10 md:pt-24 md:pb-10`}
+      style={{ "--yon": yon, "--egim": `${egim}deg` } as React.CSSProperties}
+    >
+      <div aria-hidden="true" className="duvar-doku" />
+      <div aria-hidden="true" className="gun-isigi pencere">
+        <Camlar />
+      </div>
+      <div aria-hidden="true" className="gun-isigi lamba" />
+      <div aria-hidden="true" className={`dal ${yon < 0 ? "dal-sol" : "dal-sag"}`} />
       <h1 className="sr-only">{DUKKAN.ad}</h1>
       <div className="relative mx-auto grid max-w-5xl gap-x-14 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
-        {/* İsim, el ve makas doğrudan sayfanın üstünde durur; çerçeve yok. */}
-        <div ref={sahne} aria-hidden="true" className="sahne md:order-2">
-          <Kelime yazi="İLBEYLİ" className="sahne-ust" />
-          <div className="sahne-el">
-            <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="foto" />
+        {/* İsim duvara asılı harfler gibi, el ve makas önünde; hepsi aynı ışığa göre gölge düşürür. */}
+        <div aria-hidden="true" className="sahne md:order-2">
+          <div className="sahne-ust kabartma">
+            <Kelime yazi="İLBEYLİ" className="" />
           </div>
-          <Kelime yazi="BERBER" className="sahne-alt" />
+          <div className="sahne-el">
+            <div className="el-govde">
+              <div className="el-kes">
+                <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="foto" />
+                <span className="el-kenar" style={fotograf} />
+              </div>
+            </div>
+          </div>
+          <div className="sahne-alt kabartma">
+            <Kelime yazi="BERBER" className="" />
+          </div>
         </div>
         <div className="mt-4 px-1 md:order-1 md:mt-0 md:pb-6">
           <p className="hidden font-baslik text-7xl leading-[0.95] font-extrabold md:block">Saç ve sakal, mahallende.</p>
@@ -86,6 +115,15 @@ export function Kapak() {
             <p className="text-soluk md:hidden">{DUKKAN.mahalle}</p>
           </div>
         </div>
+      </div>
+      {/* Aynı ışık elin ve harflerin üstüne de düşer. */}
+      <div aria-hidden="true" className="gun-isigi pencere huzme">
+        <Camlar />
+      </div>
+      <div aria-hidden="true" className="gun-isigi toz">
+        {TOZ.map(([sol, ust, gecikme]) => (
+          <span key={gecikme} style={{ left: `${sol}%`, top: `${ust}%`, animationDelay: `-${gecikme * 1.7}s` }} />
+        ))}
       </div>
     </section>
   )

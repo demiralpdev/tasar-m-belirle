@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-const ZEMIN = { light: "#f7f7f7", dark: "#141416" }
+const ZEMIN = { light: "#d9d4cc", dark: "#191816" }
 
 function kayitli(): string | null {
   try {

@@ -94,7 +94,7 @@ export function Konum() {
 /** Sayfa, ismin kenardan kenara dizilmiş hâliyle kapanır. */
 export function Altlik() {
   return (
-    <footer className="border-t border-cizgi px-3 pt-8 pb-28 text-center md:px-10 md:pb-10">
+    <footer className="son border-t border-cizgi px-3 pt-8 pb-28 text-center md:px-10 md:pb-10">
       <p className="font-baslik text-4xl font-black">Sıhhatler olsun.</p>
       <div aria-hidden="true" className="iz mx-auto mt-6 max-w-3xl pt-3">
         <Kelime yazi="İLBEYLİ" className="" />

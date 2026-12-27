@@ -12,7 +12,7 @@ import { saatYaz, waBaglantisi, type Gun } from "@/lib/randevu"
 import { useRandevu, type Randevu as R } from "@/lib/useRandevu"
 
 const baslik = "mb-2.5 text-[0.95rem] font-semibold"
-const kart = "rounded-2xl bg-yuzey shadow-kart"
+const kart = "kagit rounded-2xl bg-yuzey shadow-kart"
 
 function Bolum({ ad, children }: { ad: string; children: ReactNode }) {
   return (
@@ -37,7 +37,7 @@ function HizmetSec({ r }: { r: R }) {
         return (
           <RadioGroup.Item key={h.id} value={h.id} asChild>
             {/* MUI ButtonBase: parmağın değdiği yerden yayılan dalga. */}
-            <ButtonBase focusRipple className={`min-h-32 rounded-2xl bg-yuzey text-left shadow-kart ${secili ? "z-10 text-secili-yazi" : ""}`}>
+            <ButtonBase focusRipple className={`kagit min-h-32 rounded-2xl bg-yuzey text-left shadow-kart ${secili ? "z-10 text-secili-yazi" : ""}`}>
               {secili && <motion.span layoutId="hizmet-secili" aria-hidden="true" className="secim-zemini absolute inset-0 rounded-2xl bg-secili" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
               <span className="relative flex size-full flex-col items-start gap-2.5 self-stretch p-3.5">
                 <span className="flex w-full items-center justify-between">
