@@ -30,7 +30,7 @@ function HizmetSec({ r }: { r: R }) {
     <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className={`${kart} px-4 [&>button~button]:border-t [&>button~button]:border-cizgi`}>
       {HIZMETLER.map((h) => (
         <RadioGroup.Item key={h.id} value={h.id} className="group flex h-14 w-full cursor-pointer items-center gap-3 text-left">
-          <span aria-hidden="true" className="grid size-5 flex-none place-items-center rounded-full border border-soluk/50 group-data-[state=checked]:border-[6px] group-data-[state=checked]:border-murekkep" />
+          <span aria-hidden="true" className="grid size-5 flex-none place-items-center rounded-full border border-soluk/50 group-data-[state=checked]:border-[6px] group-data-[state=checked]:border-secili" />
           <span className="flex-1 text-[0.95rem] font-medium">{h.ad}</span>
           <span className="text-[0.95rem] font-semibold whitespace-nowrap tabular-nums">{h.fiyat} ₺</span>
         </RadioGroup.Item>
@@ -39,16 +39,16 @@ function HizmetSec({ r }: { r: R }) {
   )
 }
 
-function Yaprak({ gun, sira, kopan, bitince }: { gun: Gun; sira: number; kopan?: boolean; bitince?: () => void }) {
+function Yaprak({ gun, sira }: { gun: Gun; sira: number }) {
   const haftaGunu = gun.uzun.split(" ")[2]
   const { dogus, batis } = gunes(gun.iso)
   const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : `${sira} gün sonra`
   return (
-    <div className={kopan ? "yaprak yaprak-kopan" : "yaprak"} onAnimationEnd={bitince}>
+    <div className="yaprak">
       <span className="text-center font-baslik text-[7.5rem] leading-none font-black tabular-nums">{gun.no}</span>
       <span className="min-w-0">
         <span className="block font-baslik text-4xl leading-none font-extrabold">{haftaGunu}</span>
-        <span className="mt-0.5 block text-sm font-semibold text-yosun">{yakin}</span>
+        <span className="mt-0.5 block text-sm font-semibold text-altin">{yakin}</span>
         <span className="mt-2 block border-t border-cizgi pt-2 text-xs leading-relaxed text-soluk tabular-nums">
           Gün doğumu {saatYaz(dogus)}
           <span className="block">Gün batımı {saatYaz(batis)}</span>
@@ -58,13 +58,8 @@ function Yaprak({ gun, sira, kopan, bitince }: { gun: Gun; sira: number; kopan?:
   )
 }
 
-/** Berber duvarındaki koparmalı takvim: seçilen gün yaprakta, eskisi koparak düşer. */
+/** Berber duvarındaki takvim: seçilen gün yaprakta yerinde değişir. */
 function GunSec({ r }: { r: R }) {
-  const [eski, setEski] = useState<Gun | null>(null)
-  const sec = (iso: string) => {
-    if (iso !== r.gun.iso) setEski(r.gun)
-    r.gunSec(iso)
-  }
   const ay = r.gun.uzun.split(" ")[1]
   // Bugün dolduysa liste yarından başlar.
   const sira = (g: Gun) => r.gunListesi.findIndex((x) => x.iso === g.iso) + (r.gunListesi[0].kisa === "Yarın" ? 1 : 0)
@@ -76,19 +71,18 @@ function GunSec({ r }: { r: R }) {
         <span aria-hidden="true" className="takvim-halka" />
       </div>
       <div className="relative" aria-hidden="true">
-        <Yaprak gun={r.gun} sira={sira(r.gun)} />
-        {eski && <Yaprak key={eski.iso} gun={eski} sira={sira(eski)} kopan bitince={() => setEski(null)} />}
+        <Yaprak key={r.gun.iso} gun={r.gun} sira={sira(r.gun)} />
       </div>
       <div className="takvim-delik" aria-hidden="true" />
-      <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={sec} className="grid grid-cols-7 gap-1 px-2 pb-2">
+      <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={r.gunSec} className="grid grid-cols-7 gap-1 px-2 pb-2">
         {r.gunListesi.map((g) => (
           <RadioGroup.Item
             key={g.iso}
             value={g.iso}
             aria-label={`${g.kisa}, ${g.uzun}`}
-            className="group grid h-16 min-w-0 cursor-pointer content-center justify-items-center rounded-t-md rounded-b-xl bg-gomme transition-[translate,background-color] duration-200 data-[state=checked]:-translate-y-1 data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin motion-reduce:transition-none"
+            className="group grid h-16 min-w-0 cursor-pointer content-center justify-items-center rounded-t-md rounded-b-xl bg-gomme transition-colors data-[state=checked]:bg-secili data-[state=checked]:text-secili-yazi"
           >
-            <span className="text-[0.7rem] text-soluk group-data-[state=checked]:text-zemin/75">{g.kisa}</span>
+            <span className="text-[0.7rem] text-soluk group-data-[state=checked]:text-secili-yazi/80">{g.kisa}</span>
             <span className="font-baslik text-2xl leading-tight font-bold tabular-nums">{g.no}</span>
           </RadioGroup.Item>
         ))}
@@ -123,7 +117,7 @@ function SaatSec({ r }: { r: R }) {
               <RadioGroup.Item
                 key={s}
                 value={String(s)}
-                className="h-11 cursor-pointer rounded-xl border border-cizgi bg-yuzey text-[0.95rem] font-medium tabular-nums transition-colors hover:border-soluk data-[state=checked]:border-murekkep data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin"
+                className="h-11 cursor-pointer rounded-xl border border-cizgi bg-yuzey text-[0.95rem] font-medium tabular-nums transition-colors hover:border-soluk data-[state=checked]:border-secili data-[state=checked]:bg-secili data-[state=checked]:text-secili-yazi"
               >
                 {saatYaz(s)}
               </RadioGroup.Item>

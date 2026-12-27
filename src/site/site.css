@@ -9,34 +9,36 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---- Renkler ----
-   Kireç taşı zemin, mürekkep siyahı yazı, tek ve kısık bir yosun yeşili.
+   Fildişi zemin, obsidyen siyahı, tek vurgu olarak şampanya altını.
    Koyu temada saf siyah ve saf beyaz yok; derinlik yüzey açıklığıyla verilir. */
 :root {
-  --zemin: #f5f5f1;
+  --zemin: #f7f5f1;
   --yuzey: #ffffff;
-  --gomme: #e9eae4;
-  --murekkep: #171916;
-  --soluk: #5a6056;
-  --cizgi: rgb(23 25 22 / 0.11);
-  --yosun: #5f7254;
+  --gomme: #efece6;
+  --murekkep: #17161a;
+  --soluk: #625e57;
+  --cizgi: rgb(23 22 26 / 0.1);
+  --altin: #826533;
+  --altin-acik: #d6bc8a;
+  --secili: #17161a;
+  --secili-yazi: #e8d3a6;
   --hata: #a1362a;
-  --cilt: #2c362a;
-  --yosun-acik: #a9bd9b;
-  --cilt-yazi: #eef0e8;
-  --golge: 0 0 0 1px rgb(23 25 22 / 0.05), 0 1px 2px rgb(40 46 34 / 0.05), 0 12px 32px -16px rgb(40 46 34 / 0.18);
+  --cilt: #17161a;
+  --golge: 0 0 0 1px rgb(60 48 24 / 0.06), 0 1px 2px rgb(60 48 24 / 0.05), 0 14px 34px -18px rgb(60 48 24 / 0.22);
 }
 .dark {
-  --zemin: #121311;
-  --yuzey: #1b1d1a;
-  --gomme: #232622;
-  --murekkep: #e8e8e1;
-  --soluk: #9ba196;
+  --zemin: #0f0f11;
+  --yuzey: #18181b;
+  --gomme: #222226;
+  --murekkep: #eeeae2;
+  --soluk: #a29d94;
   --cizgi: rgb(255 255 255 / 0.09);
-  --yosun: #9fb292;
+  --altin: #d6bc8a;
+  --secili: #d6bc8a;
+  --secili-yazi: #17161a;
   --hata: #ee9a8d;
-  --cilt: #333d2f;
-  --cilt-yazi: #e8e8e1;
-  --golge: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --cilt: #222226;
+  --golge: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(214 188 138 / 0.14);
 }
 
 @theme inline {
@@ -48,12 +50,14 @@
   --color-murekkep: var(--murekkep);
   --color-soluk: var(--soluk);
   --color-cizgi: var(--cizgi);
-  --color-yosun: var(--yosun);
+  --color-altin: var(--altin);
   --color-hata: var(--hata);
   --color-background: var(--zemin);
   --color-foreground: var(--murekkep);
-  --color-primary: var(--murekkep);
-  --color-primary-foreground: var(--zemin);
+  --color-primary: var(--secili);
+  --color-primary-foreground: var(--secili-yazi);
+  --color-secili: var(--secili);
+  --color-secili-yazi: var(--secili-yazi);
   --color-muted: var(--gomme);
   --color-muted-foreground: var(--soluk);
   --color-border: var(--cizgi);
@@ -67,7 +71,7 @@
 
 @layer base {
   * { @apply border-border; }
-  :focus-visible { outline: 2px solid var(--yosun); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--altin); outline-offset: 2px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
   html.dark { color-scheme: dark; }
   body { @apply bg-background font-sans text-foreground antialiased; }
@@ -79,9 +83,9 @@
 
 /* ---- Kapak: mürekkep afiş. Işığın yeri ve rengi İstanbul saatinden gelir. ---- */
 .afis {
-  --isik: rgb(236 235 227 / 0.2);
-  --murekkep-zemin: #151714;
-  --kemik: #eeede5;
+  --isik: rgb(232 214 178 / 0.2);
+  --murekkep-zemin: #121114;
+  --kemik: #f2eee5;
   position: relative; isolation: isolate; overflow: hidden;
   height: min(23rem, 48svh); min-height: 19rem; width: 100%; max-width: 26rem; margin-inline: auto;
   border-radius: 1.5rem; color: var(--kemik);
@@ -89,13 +93,13 @@
 }
 .afis-ufuk { --isik: rgb(226 150 82 / 0.34); }
 .afis-gece { --isik: rgb(148 172 214 / 0.24); }
-.dark .afis { --murekkep-zemin: #1c1f1a; }
+.dark .afis { --murekkep-zemin: #19191c; }
 .afis-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 900; }
 .afis-ust { position: absolute; top: 1.1rem; left: 1rem; right: 1rem; }
 .kesik-ust { clip-path: polygon(-5% -20%, 105% -20%, 105% 51%, -5% 71%); translate: -0.55rem -0.55rem; }
 .kesik-alt { position: absolute; inset: 0; clip-path: polygon(-5% 71%, 105% 51%, 105% 120%, -5% 120%); translate: 0.3rem 0.2rem; }
 .kesik-cizgi { position: absolute; inset: 0 -1rem; width: calc(100% + 2rem); height: 100%; overflow: visible; }
-.kesik-cizgi line { stroke: var(--yosun-acik); stroke-width: 1.5px; stroke-dasharray: 5 6; }
+.kesik-cizgi line { stroke: var(--altin-acik); stroke-width: 1.5px; stroke-dasharray: 5 6; }
 .afis-el { position: absolute; z-index: 1; top: 19%; left: 50%; height: 90%; width: auto; max-width: none; translate: -42% 0; }
 .afis-alt { position: absolute; z-index: 2; left: 1rem; right: 1rem; bottom: 1rem; width: calc(100% - 2rem); filter: drop-shadow(0 0.25rem 0.9rem rgb(0 0 0 / 0.55)); }
 @media (min-width: 48rem) {
@@ -110,19 +114,18 @@
 @keyframes kes-alt { from { translate: 0 0; } }
 @keyframes ciz { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
 
-/* ---- Koparmalı takvim ---- */
+/* ---- Duvar takvimi ---- */
 .takvim { overflow: hidden; border-radius: 1.25rem; background: var(--yuzey); box-shadow: var(--golge); }
-.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--cilt-yazi); }
-.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--zemin); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.45); }
+.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--altin-acik); border-bottom: 1px solid rgb(214 188 138 / 0.55); }
+.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--altin-acik); box-shadow: inset 0 1px 3px rgb(60 40 0 / 0.55); }
 .yaprak { position: relative; display: grid; grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 0.9rem 1.25rem 1rem; background: var(--yuzey); text-align: left; }
-.yaprak-kopan { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: top left; animation: kopar 0.55s cubic-bezier(0.45, 0, 0.8, 0.6) forwards; }
-@keyframes kopar {
-  to { opacity: 0; transform: translate(1.5rem, 6rem) rotate(9deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .yaprak { animation: belir 0.25s ease-out; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .yaprak-kopan { display: none; }
+@keyframes belir {
+  from { opacity: 0.25; }
 }
-/* Koparma çizgisi: delikli kenar ve iki yanda çentik. */
+/* Delikli kenar ve iki yanda çentik. */
 .takvim-delik { position: relative; height: 1.25rem; margin-bottom: 0.25rem; }
 .takvim-delik::before { content: ""; position: absolute; inset: 50% 1rem auto; border-top: 2px dotted color-mix(in oklab, var(--soluk) 45%, transparent); }
 .takvim-delik::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 0 50%, var(--zemin) 0.6rem, transparent 0.65rem), radial-gradient(circle at 100% 50%, var(--zemin) 0.6rem, transparent 0.65rem); }
@@ -139,8 +142,8 @@
 .h-dis { stroke: var(--cizgi); }
 .h-ic { fill: var(--gomme); }
 .h-yol { stroke: var(--yuzey); }
-.h-park { fill: color-mix(in oklab, var(--yosun) 28%, var(--gomme)); }
-.h-sinir { stroke: var(--yosun); }
+.h-park { fill: color-mix(in oklab, var(--altin) 28%, var(--gomme)); }
+.h-sinir { stroke: var(--altin); }
 .h-etiket { font: 600 23px var(--font-sans); fill: var(--murekkep); stroke: var(--yuzey); stroke-width: 6px; paint-order: stroke; }
 
 .kaydirma-gizli { scrollbar-width: none; }
