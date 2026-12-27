@@ -6,7 +6,7 @@ import { gunes } from "@/lib/gunes"
 import { acikMi, istanbulAn, saatYaz } from "@/lib/randevu"
 
 /** Kelime, afişin enini tam dolduracak biçimde dizilir. */
-function Kelime({ yazi, className }: { yazi: string; className: string }) {
+export function Kelime({ yazi, className }: { yazi: string; className: string }) {
   return (
     <svg viewBox="0 0 1000 350" className={`afis-kelime ${className}`}>
       <text x="0" y="344" textLength="1000" lengthAdjust="spacingAndGlyphs">{yazi}</text>
