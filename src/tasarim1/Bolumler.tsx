@@ -101,7 +101,7 @@ export function Altlik() {
       </p>
       <p className="mt-10 flex items-center gap-3 text-sm text-white/70">
         <Makas className="h-9 text-white" />
-        <span><span lang="en">{DUKKAN.ad}</span> Berber, {DUKKAN.ilce}</span>
+        <span>{DUKKAN.ad}, {DUKKAN.ilce}</span>
       </p>
     </footer>
   )

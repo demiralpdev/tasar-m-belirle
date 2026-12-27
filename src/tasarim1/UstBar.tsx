@@ -22,12 +22,12 @@ export function UstBar() {
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between px-5 transition-colors md:px-12 ${kapakta ? "pointer-events-none" : "bg-white"}`}>
-        <a href="#" aria-label={`${DUKKAN.ad} Berber, sayfa başı`} className="pointer-events-auto flex h-12 items-center gap-2.5">
+        <a href="#" aria-label={`${DUKKAN.ad}, sayfa başı`} className="pointer-events-auto flex h-12 items-center gap-2.5">
           <Makas className="h-10" />
           <AnimatePresence initial={false}>
             {!kapakta && (
-              <motion.span lang="en" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="font-dev text-2xl font-black">
-                ONE TRUE
+              <motion.span initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="font-dev text-2xl font-black">
+                İLBEYLİ BERBER
               </motion.span>
             )}
           </AnimatePresence>

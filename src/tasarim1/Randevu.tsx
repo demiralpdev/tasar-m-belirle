@@ -163,7 +163,7 @@ export function Randevu() {
         >
           <div className="fis bg-white px-6 pt-7 pb-9">
             <p className="flex items-center gap-2 font-dev text-3xl font-black">
-              <Makas className="h-9" /> <span lang="en">ONE TRUE</span>
+              <Makas className="h-9" /> <span>İLBEYLİ BERBER</span>
             </p>
             <dl className="mt-4">
               <Satir ad="İşlem" deger={r.hizmet.ad} />

@@ -40,19 +40,19 @@
 .foto { filter: grayscale(1) contrast(1.06); }
 
 /* ---- Kapak ----
-   Dik ekran: ONE makasın arkasında, TRUE bileğin önünde.
+   Dik ekran: İLBEYLİ makasın arkasında, BERBER bileğin önünde.
    Yatık ekran: kol iki sözün arasından yükselir, ikisi de arkasında kalır.
    Kol görselinin boyu eninin 2.294 katı. */
 .kapak { --alt: 4.6rem; --h: calc(100svh - var(--alt)); position: relative; height: var(--h); overflow: hidden; background: #fff; }
 .kapak-sahne { position: absolute; inset: 0; --kol: max(66vw, (var(--h) - 5rem) / 2.294); }
 .kapak-bir, .kapak-iki { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-dev); font-weight: 900; line-height: 0.8; white-space: nowrap; }
-.kapak-bir { top: 5.2rem; font-size: min(66vw, 34svh); color: var(--color-turuncu); }
+.kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-turuncu); }
 .kapak-kol { position: absolute; z-index: 1; left: calc(50% - var(--kol) * 0.46); top: 5.2rem; width: var(--kol); }
-.kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(50vw, 25svh); color: var(--color-is); }
+.kapak-iki { bottom: 1.4rem; z-index: 2; font-size: min(36vw, 25svh); color: var(--color-is); }
 @media (min-width: 48rem) { .kapak { --alt: 7rem; } }
 @media (min-aspect-ratio: 1/1) {
   .kapak { --alt: 7rem; }
-  .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 9vw) / 3.155, 54svh); display: flex; align-items: center; justify-content: center; }
+  .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 9vw) / 5.8, 54svh); display: flex; align-items: center; justify-content: center; }
   .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-turuncu); }
   .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -4.5vw; }
   .kapak-kol img { position: absolute; top: 1.2rem; left: 0; width: 100%; max-width: none; }

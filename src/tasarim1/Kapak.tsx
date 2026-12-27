@@ -33,15 +33,15 @@ export function Kapak() {
   return (
     <section id="acilis" ref={kok}>
       <h1 className="sr-only">
-        {DUKKAN.ad} Berber, {DUKKAN.ilce}
+        {DUKKAN.ad}, {DUKKAN.ilce}
       </h1>
       <div className="kapak" aria-hidden="true">
         <div className="kapak-sahne">
-          <span className="kapak-bir">{harfler("ONE")}</span>
+          <span className="kapak-bir">{harfler("İLBEYLİ")}</span>
           <div className="kapak-kol">
             <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
           </div>
-          <span className="kapak-iki">{harfler("TRUE")}</span>
+          <span className="kapak-iki">{harfler("BERBER")}</span>
         </div>
       </div>
       <div className="relative z-10 hidden h-28 items-center justify-between gap-8 border-t border-is bg-white px-12 md:flex">
