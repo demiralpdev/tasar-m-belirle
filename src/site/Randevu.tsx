@@ -26,7 +26,7 @@ function Uyari({ id, children }: { id?: string; children: string }) {
 
 function HizmetSec({ r }: { r: R }) {
   return (
-    <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className={`${kart} divide-y divide-cizgi px-4`}>
+    <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className={`${kart} px-4 [&>button~button]:border-t [&>button~button]:border-cizgi`}>
       {HIZMETLER.map((h) => (
         <RadioGroup.Item key={h.id} value={h.id} className="group flex h-14 w-full cursor-pointer items-center gap-3 text-left">
           <span aria-hidden="true" className="grid size-5 flex-none place-items-center rounded-full border border-soluk/50 group-data-[state=checked]:border-[6px] group-data-[state=checked]:border-murekkep" />
@@ -77,7 +77,7 @@ function SaatSec({ r }: { r: R }) {
             key={d.id}
             value={d.id}
             disabled={!d.saatler.length}
-            className="cursor-pointer rounded-lg text-sm font-medium whitespace-nowrap text-soluk disabled:cursor-default disabled:opacity-45 data-[state=active]:bg-yuzey data-[state=active]:text-murekkep data-[state=active]:shadow-sm max-[22rem]:text-xs"
+            className="cursor-pointer rounded-lg text-sm font-medium whitespace-nowrap text-soluk disabled:cursor-default disabled:opacity-45 data-[state=active]:bg-yuzey data-[state=active]:text-murekkep data-[state=active]:shadow-sm dark:data-[state=active]:bg-white/12 max-[22rem]:text-xs"
           >
             {d.ad}
           </Tabs.Trigger>

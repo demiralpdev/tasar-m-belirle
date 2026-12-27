@@ -9,9 +9,9 @@ export function UstBar() {
   const [formda, setFormda] = useState(false)
   const { koyu, degistir } = useTema()
 
-  // Randevu formu ekrandayken alttaki bar gönder düğmesini kapatmasın.
+  // Randevu formunda ilerlerken alttaki bar gönder düğmesini kapatmasın.
   useEffect(() => {
-    const g = new IntersectionObserver(([e]) => setFormda(e.isIntersecting), { rootMargin: "-35% 0px -35% 0px" })
+    const g = new IntersectionObserver(([e]) => setFormda(e.isIntersecting), { rootMargin: "-25% 0px -70% 0px" })
     g.observe(document.getElementById("randevu")!)
     return () => g.disconnect()
   }, [])
