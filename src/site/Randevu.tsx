@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { DUKKAN, HIZMETLER } from "@/data/dukkan"
-import { ayBasligi, saatYaz, waBaglantisi } from "@/lib/randevu"
+import { gunes } from "@/lib/gunes"
+import { saatYaz, waBaglantisi, type Gun } from "@/lib/randevu"
 import { useRandevu, type Randevu as R } from "@/lib/useRandevu"
 
 const baslik = "mb-2.5 text-[0.95rem] font-semibold"
@@ -38,25 +39,55 @@ function HizmetSec({ r }: { r: R }) {
   )
 }
 
-/** Yedi günlük takvim: seçili gün mürekkep dolu kapsül, bugün yosun noktalı. */
-function GunSec({ r }: { r: R }) {
+function Yaprak({ gun, kopan, bitince }: { gun: Gun; kopan?: boolean; bitince?: () => void }) {
+  const [, ay, haftaGunu] = gun.uzun.split(" ")
+  const { dogus, batis } = gunes(gun.iso)
+  const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : ay
   return (
-    <div className={`${kart} px-2 pt-3 pb-2`}>
-      <p className="flex flex-wrap items-baseline justify-between gap-x-3 px-2 pb-2.5" aria-live="polite">
-        <span className="font-baslik text-lg">{ayBasligi(r.gunListesi)}</span>
-        <span className="text-xs text-soluk">{r.gun.uzun}</span>
-      </p>
-      <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={r.gunSec} className="grid grid-cols-7">
+    <div className={kopan ? "yaprak yaprak-kopan" : "yaprak"} onAnimationEnd={bitince}>
+      <span className="text-center font-baslik text-[6.5rem] leading-none font-light tabular-nums">{gun.no}</span>
+      <span className="min-w-0">
+        <span className="block font-baslik text-3xl leading-tight">{haftaGunu}</span>
+        <span className="mt-0.5 block text-sm font-semibold text-yosun">{yakin}</span>
+        <span className="mt-2 block border-t border-cizgi pt-2 text-xs leading-relaxed text-soluk tabular-nums">
+          Gün doğumu {saatYaz(dogus)}
+          <span className="block">Gün batımı {saatYaz(batis)}</span>
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/** Berber duvarındaki koparmalı takvim: seçilen gün yaprakta, eskisi koparak düşer. */
+function GunSec({ r }: { r: R }) {
+  const [eski, setEski] = useState<Gun | null>(null)
+  const sec = (iso: string) => {
+    if (iso !== r.gun.iso) setEski(r.gun)
+    r.gunSec(iso)
+  }
+  const ay = r.gun.uzun.split(" ")[1]
+  return (
+    <div className="takvim">
+      <div className="takvim-cilt">
+        <span aria-hidden="true" className="takvim-halka" />
+        <p className="font-baslik text-lg" aria-live="polite">{ay} {r.gun.iso.slice(0, 4)}</p>
+        <span aria-hidden="true" className="takvim-halka" />
+      </div>
+      <div className="relative" aria-hidden="true">
+        <Yaprak gun={r.gun} />
+        {eski && <Yaprak key={eski.iso} gun={eski} kopan bitince={() => setEski(null)} />}
+      </div>
+      <div className="takvim-delik" aria-hidden="true" />
+      <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={sec} className="grid grid-cols-7 gap-1 px-2 pb-2">
         {r.gunListesi.map((g) => (
           <RadioGroup.Item
             key={g.iso}
             value={g.iso}
             aria-label={`${g.kisa}, ${g.uzun}`}
-            className="group mx-auto grid h-18 w-full max-w-12 cursor-pointer content-center justify-items-center gap-0.5 rounded-full transition-colors hover:bg-gomme data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin"
+            className="group grid h-16 min-w-0 cursor-pointer content-center justify-items-center rounded-t-md rounded-b-xl bg-gomme transition-[translate,background-color] duration-200 data-[state=checked]:-translate-y-1 data-[state=checked]:bg-murekkep data-[state=checked]:text-zemin motion-reduce:transition-none"
           >
             <span className="text-[0.7rem] text-soluk group-data-[state=checked]:text-zemin/75">{g.kisa}</span>
             <span className="font-baslik text-xl leading-tight tabular-nums">{g.no}</span>
-            <span aria-hidden="true" className={`size-1 rounded-full ${g.kisa === "Bugün" ? "bg-yosun" : ""}`} />
           </RadioGroup.Item>
         ))}
       </RadioGroup.Root>

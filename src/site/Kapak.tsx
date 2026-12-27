@@ -2,56 +2,63 @@ import { useEffect, useState } from "react"
 import { Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CALISMA, DUKKAN, KAPAK_FOTO } from "@/data/dukkan"
-import { acikMi, saatYaz } from "@/lib/randevu"
+import { gunes } from "@/lib/gunes"
+import { acikMi, istanbulAn, saatYaz } from "@/lib/randevu"
 import dal from "./dal.webp"
 
-/** Dükkânın saatine göre şu an açık mı. */
-function Durum() {
-  const [acik, setAcik] = useState(() => acikMi(new Date()))
+function useSimdi() {
+  const [simdi, setSimdi] = useState(() => new Date())
   useEffect(() => {
-    const t = setInterval(() => setAcik(acikMi(new Date())), 60_000)
+    const t = setInterval(() => setSimdi(new Date()), 60_000)
     return () => clearInterval(t)
   }, [])
-  return (
-    <p className="flex items-center gap-2 text-sm font-medium">
-      <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "bg-yosun" : "bg-soluk/50"}`} />
-      {acik ? `Şu an açık, ${saatYaz(CALISMA.kapanis)}’e kadar` : `Şu an kapalı, ${saatYaz(CALISMA.acilis)}’de açılır`}
-    </p>
-  )
+  return simdi
+}
+
+/** Pencereden giren ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
+function isik(simdi: Date) {
+  const an = istanbulAn(simdi)
+  const { dogus, batis } = gunes(an.iso)
+  const oran = (an.dakika - dogus) / (batis - dogus)
+  const vakit = oran < 0 || oran > 1 ? "gece" : oran < 0.15 || oran > 0.85 ? "ufuk" : "gunduz"
+  const x = vakit === "gece" ? 76 : 8 + oran * 84
+  const y = vakit === "gece" ? 14 : 52 - Math.sin(oran * Math.PI) * 44
+  return { vakit, x, y }
 }
 
 export function Kapak() {
+  const simdi = useSimdi()
+  const acik = acikMi(simdi)
+  const { vakit, x, y } = isik(simdi)
+
   return (
-    <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-22">
-      <div className="relative isolate mx-auto h-[min(20rem,42svh)] max-w-5xl min-h-64 overflow-hidden rounded-3xl bg-gomme md:h-[min(34rem,70svh)]">
-        <img src={dal} alt="" aria-hidden="true" className="dal pointer-events-none absolute -top-6 -right-8 w-4/5 max-w-120" />
-        {/* Bileğin kesik ucu panelin altından taşar, görünmez. */}
-        <img
-          src={KAPAK_FOTO}
-          alt=""
-          width={1100}
-          height={2523}
-          fetchPriority="high"
-          className="el-gelis foto absolute top-4 right-[5%] h-full w-auto max-w-none md:right-[12%]"
-        />
-        <div className="absolute inset-y-0 left-0 flex w-3/5 flex-col justify-end p-5 md:justify-center md:p-14">
-          <h1 className="text-[clamp(2.25rem,11vw,3rem)] leading-[0.98] md:text-7xl">
-            İlbeyli <span className="block">Berber</span>
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-soluk md:text-lg">
-            Saç ve sakal. Yunus Emre Mahallesi, Sultangazi.
-          </p>
-          <div className="mt-6 hidden gap-2 md:flex">
+    <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-24">
+      <h1 className="sr-only">{DUKKAN.ad}</h1>
+      <div className="mx-auto grid max-w-5xl gap-x-14 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
+        {/* Kemerli pencere: isim elin arkasından geçer, soyadı önünde durur. */}
+        <div aria-hidden="true" className={`kemer kemer-${vakit} md:order-2`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
+          <img src={dal} alt="" className="dal" style={{ rotate: `${(x - 50) / 4}deg` }} />
+          <span className="kemer-ust">İlbeyli</span>
+          <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="kemer-el el-gelis foto" />
+          <span className="kemer-alt">Berber</span>
+        </div>
+        <div className="mt-4 px-1 md:order-1 md:mt-0 md:pb-6">
+          <p className="hidden font-baslik text-6xl leading-[1.02] md:block">Saç ve sakal, mahallende.</p>
+          <p className="hidden text-lg text-soluk md:mt-4 md:block">{DUKKAN.mahalle}, {DUKKAN.ilce}</p>
+          <div className="hidden gap-2 md:mt-7 md:mb-7 md:flex">
             <Button asChild className="h-12 px-6 text-[0.95rem] font-semibold"><a href="#randevu">Randevu al</a></Button>
             <Button asChild variant="outline" className="h-12 bg-yuzey px-5 text-[0.95rem] font-semibold">
               <a href={`tel:${DUKKAN.telefon}`}><Phone aria-hidden="true" /> Ara</a>
             </Button>
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+            <p className="flex items-center gap-2 font-medium">
+              <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "bg-yosun" : "bg-soluk/50"}`} />
+              {acik ? `Şu an açık, ${saatYaz(CALISMA.kapanis)}’e kadar` : `Şu an kapalı, ${saatYaz(CALISMA.acilis)}’de açılır`}
+            </p>
+            <p className="text-soluk md:hidden">{DUKKAN.mahalle}</p>
+          </div>
         </div>
-      </div>
-      <div className="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1">
-        <Durum />
-        <p className="text-sm text-soluk">{saatYaz(CALISMA.acilis)} – {saatYaz(CALISMA.kapanis)}</p>
       </div>
     </section>
   )

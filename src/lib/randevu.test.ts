@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { HIZMETLER } from "@/data/dukkan"
-import { acikMi, ayBasligi, dilimler, gunler, istanbulAn, saatGecti, saatYaz, saatler, secimiCoz, waBaglantisi, randevuMesaji } from "./randevu"
+import { acikMi, dilimler, gunler, istanbulAn, saatGecti, saatYaz, saatler, secimiCoz, waBaglantisi, randevuMesaji } from "./randevu"
 
 // 25 Aralık 2026 Cuma, İstanbul 10:10 (UTC+3)
 const CUMA_SABAH = new Date("2026-12-25T07:10:00Z")
@@ -43,18 +43,6 @@ describe("gunler", () => {
     const g = gunler(new Date("2026-12-25T18:45:00Z")) // İstanbul 21:45
     expect(g[0]).toMatchObject({ iso: "2026-12-26", kisa: "Yarın" })
     expect(g).toHaveLength(7)
-  })
-})
-
-describe("ayBasligi", () => {
-  it("takvim tek aydaysa ayı ve yılı yazar", () => {
-    expect(ayBasligi(gunler(new Date("2026-12-10T07:10:00Z")))).toBe("Aralık 2026")
-  })
-  it("takvim yıl değiştiriyorsa iki yılı da yazar", () => {
-    expect(ayBasligi(gunler(new Date("2026-12-27T07:10:00Z")))).toBe("Aralık 2026 – Ocak 2027")
-  })
-  it("aynı yıl içinde iki aya yayılıyorsa yılı bir kez yazar", () => {
-    expect(ayBasligi(gunler(new Date("2027-03-29T07:10:00Z")))).toBe("Mart – Nisan 2027")
   })
 })
 

@@ -20,6 +20,8 @@
   --cizgi: rgb(23 25 22 / 0.11);
   --yosun: #5f7254;
   --hata: #a1362a;
+  --cilt: #2c362a;
+  --cilt-yazi: #eef0e8;
   --golge: 0 0 0 1px rgb(23 25 22 / 0.05), 0 1px 2px rgb(40 46 34 / 0.05), 0 12px 32px -16px rgb(40 46 34 / 0.18);
 }
 .dark {
@@ -31,6 +33,8 @@
   --cizgi: rgb(255 255 255 / 0.09);
   --yosun: #9fb292;
   --hata: #ee9a8d;
+  --cilt: #333d2f;
+  --cilt-yazi: #e8e8e1;
   --golge: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 
@@ -72,9 +76,47 @@
 .foto { filter: grayscale(1) contrast(1.04); }
 .dark .foto { filter: grayscale(1) contrast(1.04) brightness(0.86); }
 
-/* ---- Kapak: taş zeminde makas tutan el, üstünden süzülen dal gölgesi ---- */
-.dal { opacity: 0.13; mix-blend-mode: multiply; }
+/* ---- Kapak: kemerli pencere. Işığın yeri ve rengi İstanbul saatinden gelir. ---- */
+.kemer {
+  --isik: rgb(255 255 255 / 0.95);
+  position: relative; isolation: isolate; overflow: hidden;
+  height: min(21rem, 44svh); min-height: 17rem; width: 100%; max-width: 30rem; margin-inline: auto;
+  border-radius: 50% 50% 1.5rem 1.5rem / min(11rem, 46%) min(11rem, 46%) 1.5rem 1.5rem;
+  background: radial-gradient(circle at var(--x) var(--y), var(--isik), transparent 62%), var(--gomme);
+}
+.kemer-ufuk { --isik: rgb(255 208 150 / 0.75); }
+.kemer-gece { --isik: rgb(190 205 225 / 0.6); }
+.dark .kemer { --isik: rgb(232 232 225 / 0.11); }
+.dark .kemer-ufuk { --isik: rgb(214 150 90 / 0.22); }
+.dark .kemer-gece { --isik: rgb(150 175 215 / 0.16); }
+.kemer-ust, .kemer-alt { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-baslik); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.kemer-ust { top: 33%; font-size: clamp(4.5rem, 27vw, 7rem); font-weight: 380; }
+.kemer-el { position: absolute; z-index: 1; top: 0.75rem; left: 50%; height: 100%; width: auto; max-width: none; translate: -46% 0; }
+.kemer-alt { bottom: 0.9rem; z-index: 2; font-size: clamp(3rem, 17vw, 4.25rem); font-weight: 420; text-shadow: 0 0 18px var(--gomme), 0 0 6px var(--gomme); }
+@media (min-width: 48rem) {
+  .kemer { height: min(32rem, 66svh); max-width: none; }
+  .kemer-ust { font-size: 7rem; }
+  .kemer-alt { font-size: 4.5rem; }
+}
+.dal { position: absolute; top: -1.5rem; right: -2rem; width: 80%; max-width: 24rem; pointer-events: none; opacity: 0.14; mix-blend-mode: multiply; transform-origin: top right; }
 .dark .dal { opacity: 0.55; }
+
+/* ---- Koparmalı takvim ---- */
+.takvim { overflow: hidden; border-radius: 1.25rem; background: var(--yuzey); box-shadow: var(--golge); }
+.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--cilt-yazi); }
+.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--zemin); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.45); }
+.yaprak { position: relative; display: grid; grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 0.9rem 1.25rem 1rem; background: var(--yuzey); text-align: left; }
+.yaprak-kopan { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: top left; animation: kopar 0.55s cubic-bezier(0.45, 0, 0.8, 0.6) forwards; }
+@keyframes kopar {
+  to { opacity: 0; transform: translate(1.5rem, 6rem) rotate(9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yaprak-kopan { display: none; }
+}
+/* Koparma çizgisi: delikli kenar ve iki yanda çentik. */
+.takvim-delik { position: relative; height: 1.25rem; margin-bottom: 0.25rem; }
+.takvim-delik::before { content: ""; position: absolute; inset: 50% 1rem auto; border-top: 2px dotted color-mix(in oklab, var(--soluk) 45%, transparent); }
+.takvim-delik::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 0 50%, var(--zemin) 0.6rem, transparent 0.65rem), radial-gradient(circle at 100% 50%, var(--zemin) 0.6rem, transparent 0.65rem); }
 
 @media (prefers-reduced-motion: no-preference) {
   .el-gelis { animation: el-gelis 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }

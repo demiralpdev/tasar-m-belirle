@@ -10,7 +10,7 @@ export function Dukkan() {
   return (
     <section aria-labelledby="dukkan-baslik" className="px-4 py-6 md:px-10">
       <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2 md:items-center md:gap-12">
-        <img src={DUKKAN_FOTO} alt="Tuğla duvarlı berber dükkânında üç koltuk" loading="lazy" className="foto aspect-4/3 w-full rounded-3xl object-cover" />
+        <img src={DUKKAN_FOTO} alt="Tuğla duvarlı berber dükkânında üç koltuk" loading="lazy" className="foto aspect-4/3 w-full rounded-t-[9rem] rounded-b-3xl object-cover" />
         <div>
           <h2 id="dukkan-baslik" className="text-3xl md:text-4xl">Sabah 8’den akşam 11’e kadar.</h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-soluk">Yunus Emre Mahallesi’ndeyiz. Randevunu buradan seç, WhatsApp’tan gönder.</p>
@@ -32,7 +32,7 @@ export function Galeri() {
           <li
             key={f.src}
             onMouseEnter={() => setAcik(i)}
-            className={`relative aspect-3/4 w-[46vw] max-w-56 flex-none snap-start overflow-hidden rounded-2xl md:aspect-auto md:w-auto md:max-w-none md:basis-0 md:transition-[flex-grow] md:duration-500 md:ease-out motion-reduce:transition-none ${acik === i ? "md:grow-[4]" : "md:grow"}`}
+            className={`relative aspect-3/4 w-[46vw] max-w-56 flex-none snap-start overflow-hidden rounded-t-full rounded-b-2xl md:rounded-t-[8rem] md:aspect-auto md:w-auto md:max-w-none md:basis-0 md:transition-[flex-grow] md:duration-500 md:ease-out motion-reduce:transition-none ${acik === i ? "md:grow-[4]" : "md:grow"}`}
           >
             <img src={f.src} alt={f.alt} loading="lazy" className="foto absolute inset-0 size-full object-cover" />
           </li>
@@ -74,7 +74,7 @@ export function Konum() {
 export function Altlik() {
   return (
     <footer className="border-t border-cizgi px-4 pt-10 pb-28 text-center md:px-10 md:pb-10">
-      <p className="font-baslik text-3xl italic">Sıhhatler olsun.</p>
+      <p className="font-baslik text-3xl">Sıhhatler olsun.</p>
       <p className="mt-4 flex items-center justify-center gap-2 text-sm text-soluk">
         <Makas className="h-6 text-murekkep" />
         <span>{DUKKAN.ad}, {DUKKAN.ilce}</span>
