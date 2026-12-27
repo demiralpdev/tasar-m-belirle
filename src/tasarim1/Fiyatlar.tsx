@@ -29,7 +29,7 @@ export function Fiyatlar() {
           WhatsApp’tan sor
         </a>
       </p>
-      <Button asChild className="mt-6 h-14 w-full text-base font-bold hover:bg-is/85 md:w-auto md:px-10">
+      <Button asChild className="mt-6 h-14 px-10 text-base font-bold hover:bg-is/85 max-md:hidden">
         <a href="./randevu.html">Randevu al</a>
       </Button>
     </section>
