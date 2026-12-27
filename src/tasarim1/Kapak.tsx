@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -6,6 +6,7 @@ import { Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CALISMA, DUKKAN, HIZMETLER, KAPAK_FOTO } from "@/data/dukkan"
 import { saatYaz } from "@/lib/randevu"
+import { Duvar } from "./Duvar"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -13,12 +14,34 @@ const harfler = (s: string) => [...s].map((h, i) => <span key={i} className="har
 
 export function Kapak() {
   const kok = useRef<HTMLElement>(null)
+  const kol = useRef<HTMLImageElement>(null)
+  const kopya = useRef<HTMLSpanElement>(null)
+
+  // BERBER'in açık renk kopyası yalnız kolun üstünde görünür: maske, kol her kare neredeyse oraya taşınır.
+  useEffect(() => {
+    let onceki = ""
+    const hizala = () => {
+      const a = kol.current!.getBoundingClientRect()
+      if (a.bottom < 0) return
+      const k = kopya.current!.getBoundingClientRect()
+      const yeni = `${a.width}px ${a.height}px|${a.left - k.left}px ${a.top - k.top}px`
+      if (yeni === onceki) return
+      onceki = yeni
+      const [boy, yer] = yeni.split("|")
+      kopya.current!.style.maskSize = boy
+      kopya.current!.style.maskPosition = yer
+    }
+    gsap.ticker.add(hizala)
+    return () => gsap.ticker.remove(hizala)
+  }, [])
+
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         // Tek açılış hareketi: kol aşağıdan kalkar, harfler arkasından yükselir.
         gsap.from(".harf", { yPercent: 70, autoAlpha: 0, duration: 0.9, stagger: 0.06, ease: "power4.out" })
         gsap.from(".kapak-kol img", { yPercent: 22, duration: 1.1, ease: "power4.out" })
+        gsap.from(".kapak-kopya", { autoAlpha: 0, duration: 0.4, delay: 1.25 })
         // Kaydırınca katmanlar farklı hızda ayrılır.
         gsap
           .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: kok.current, start: "top top", end: "bottom top", scrub: true } })
@@ -36,12 +59,18 @@ export function Kapak() {
         {DUKKAN.ad}, {DUKKAN.ilce}
       </h1>
       <div className="kapak" aria-hidden="true">
+        <Duvar />
         <div className="kapak-sahne">
           <span className="kapak-bir">{harfler("İLBEYLİ")}</span>
           <div className="kapak-kol">
-            <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
+            <img ref={kol} src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
           </div>
-          <span className="kapak-iki">{harfler("BERBER")}</span>
+          <span className="kapak-iki">
+            {harfler("BERBER")}
+            <span ref={kopya} className="kapak-kopya" style={{ maskImage: `url(${KAPAK_FOTO})`, WebkitMaskImage: `url(${KAPAK_FOTO})` }}>
+              {[..."BERBER"].map((h, i) => <span key={i} className="inline-block">{h}</span>)}
+            </span>
+          </span>
         </div>
       </div>
       <div className="relative z-10 hidden h-28 items-center justify-between gap-8 border-t border-is bg-white px-12 md:flex">

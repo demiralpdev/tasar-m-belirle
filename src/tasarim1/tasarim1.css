@@ -43,7 +43,7 @@
    Dik ekran: İLBEYLİ makasın arkasında, BERBER bileğin önünde.
    Yatık ekran: kol iki sözün arasından yükselir, ikisi de arkasında kalır.
    Kol görselinin boyu eninin 2.294 katı. */
-.kapak { --alt: 4.6rem; --h: calc(100svh - var(--alt)); position: relative; height: var(--h); overflow: hidden; background: #fff; }
+.kapak { --alt: 4.6rem; --h: calc(100svh - var(--alt)); position: relative; height: var(--h); overflow: hidden; }
 .kapak-sahne { position: absolute; inset: 0; --kol: max(66vw, (var(--h) - 5rem) / 2.294); }
 .kapak-bir, .kapak-iki { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-dev); font-weight: 900; line-height: 0.8; white-space: nowrap; }
 .kapak-bir { top: 5.2rem; font-size: min(33vw, 34svh); color: var(--color-turuncu); }
@@ -56,7 +56,39 @@
   .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-turuncu); }
   .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -4.5vw; }
   .kapak-kol img { position: absolute; top: 1.2rem; left: 0; width: 100%; max-width: none; }
+  .kapak-bir, .kapak-iki { z-index: auto; }
+  .kapak-iki { position: relative; z-index: 2; }
 }
+
+/* Kolun üstüne gelen harf parçaları açık renge döner. */
+.kapak-kopya { position: absolute; inset: -0.2em 0; padding-top: 0.2em; color: #fffdf8; pointer-events: none; mask-repeat: no-repeat; mask-size: 0 0; }
+
+/* ---- Kapağın arkası: güneş alan sıvalı duvar ---- */
+.duvar {
+  --gunes: rgb(255 249 232 / 0.95);
+  --siva: url("./golge/siva.webp");
+  --dal-1: url("./golge/dal-1.webp");
+  position: absolute; inset: 0; isolation: isolate; overflow: hidden; background: #cbc2b0;
+}
+.duvar-ufuk { --gunes: rgb(255 228 186 / 0.95); }
+.duvar-doku { position: absolute; inset: 0; background: var(--siva); background-size: 256px; mix-blend-mode: soft-light; }
+.pencere { position: absolute; top: 3.5rem; bottom: 0; left: 50%; width: min(24rem, 92%); translate: -50% 0; transform: skewX(var(--egim)); }
+.pencere svg { width: 100%; height: 100%; fill: var(--gunes); filter: blur(4px); }
+.dal { position: absolute; top: 2rem; width: min(24rem, 78%); aspect-ratio: 760 / 620; background: rgb(48 36 20 / 0.45); mask: var(--dal-1) center / contain no-repeat; filter: blur(1.5px); mix-blend-mode: multiply; transform-origin: 50% 0; }
+.dal-sol { left: -2rem; }
+.dal-sag { right: -2rem; scale: -1 1; }
+@media (min-width: 48rem) {
+  .pencere { width: 32rem; }
+  .dal { width: 34rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Rüzgârda dal ve bulut geçerken değişen ışık. */
+  .dal-sol { animation: salin 9s ease-in-out infinite; }
+  .dal-sag { animation: salin 11s ease-in-out infinite; }
+  .pencere svg { animation: bulut 13s ease-in-out infinite; }
+}
+@keyframes salin { 0%, 100% { rotate: 0deg; } 30% { rotate: 3.4deg; } 55% { rotate: 0.8deg; } 78% { rotate: -2.2deg; } }
+@keyframes bulut { 0%, 100% { opacity: 1; } 40% { opacity: 0.62; } 65% { opacity: 0.93; } }
 
 /* Fişin yırtık kenarı */
 .fis {
