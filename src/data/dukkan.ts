@@ -2,9 +2,9 @@
 // yalnız bu dosyayı düzenleyin, sonra `npm run build`.
 
 export const DUKKAN = {
-  ad: "İlbeyli Berber",
-  telefon: "+905415653734",
-  telefonYazi: "+90 541 565 37 34",
+  ad: "One True",
+  telefon: "+905456387071",
+  telefonYazi: "+90 545 638 70 71",
   mahalle: "Yunus Emre Mahallesi",
   ilce: "Sultangazi, İstanbul",
   haritaSorgu: "Yunus Emre Mahallesi, Sultangazi, İstanbul",

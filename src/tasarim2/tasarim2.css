@@ -1,0 +1,139 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+@import "@fontsource-variable/newsreader/index.css";
+@import "@fontsource-variable/big-shoulders/index.css";
+
+@theme inline {
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-cam: "Big Shoulders Variable", sans-serif;
+  --color-turuncu: #ff5a0a;
+  --color-is: #17181b;
+  --radius-lg: 14px;
+}
+
+:root {
+  --isik: #ffffff;
+  --golge: #d0d3d9;
+  --siluet: #1d1f24;
+  --yazi: #17181b;
+  --egim: -14;
+  --kayma: -4;
+}
+
+@layer base {
+  :focus-visible { outline: 3px solid var(--yazi); outline-offset: 4px; border-radius: 4px; }
+  html { color-scheme: light; background: var(--golge); -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.55; color: var(--yazi); transition: color 0.35s; -webkit-font-smoothing: antialiased; }
+}
+
+/* ---- Duvar ve ışık ---- */
+.duvar { position: fixed; inset: 0; z-index: -2; background: var(--golge); pointer-events: none; }
+.doku { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.045; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Duvara düşen vitrin ışığı. Işık ve gölgeler tek parça maskelenir, kenarda dikiş kalmaz. */
+.vitrin { --ch: 60svh; position: absolute; height: var(--ch); transform-origin: 50% 30%; pointer-events: none; }
+.golgeler {
+  position: absolute; inset: -5px; overflow: hidden;
+  background: var(--isik);
+  --k: #0000, #0006 5px, #000 13px, #000 calc(100% - 13px), #0006 calc(100% - 5px), #0000; /* ışığın yumuşak kenarı */
+  -webkit-mask: linear-gradient(90deg, var(--k)), linear-gradient(var(--k)); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, var(--k)), linear-gradient(var(--k)); mask-composite: intersect;
+}
+.golge { position: absolute; background: var(--siluet); will-change: transform; mask-size: contain; mask-repeat: no-repeat; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; }
+/* Pencere çıtası iki sözün arasındaki boşluktan geçer, harfleri kesmez. */
+.cita { position: absolute; left: 1.44em; top: -2em; width: 0.1em; height: 200svh; background: var(--siluet); filter: blur(2px); }
+.cam-yazi { position: absolute; font-family: var(--font-cam); font-weight: 900; line-height: 0.86; white-space: nowrap; color: var(--siluet); filter: blur(1px); }
+.cam-yazi small { display: block; margin-top: 0.14em; font-size: 0.3em; font-weight: 800; letter-spacing: 0.3em; }
+
+.g-adam { aspect-ratio: 700/1013; transform-origin: 60% 100%; }
+.g-dal1 { aspect-ratio: 760/620; transform-origin: 12% 0; opacity: 0.62; }
+.g-dal2 { aspect-ratio: 620/700; transform-origin: 70% 0; opacity: 0.5; }
+.g-dal3 { aspect-ratio: 720/560; transform-origin: 85% 0; opacity: 0.22; }
+
+/* Açılış: dik ekranda ışık cümlenin hemen üstünde biter (--cumle-ust), yazı hiçbir saatte ışığa binmez. */
+.isik-alani { position: absolute; inset: 0 0 auto; height: 100svh; z-index: -1; overflow: clip; }
+.vitrin-acilis { --ch: max(24svh, calc(var(--cumle-ust, 60svh) - 7.2rem)); left: -24vw; top: 4.4rem; width: 148vw; transform: translateX(calc(var(--kayma) * 0.2%)) skewX(calc(var(--egim) * 0.55deg)) skewY(-3deg); }
+.vitrin-acilis .cam-yazi { left: 19.5%; top: 9%; font-size: min(24vw, var(--ch) * 0.32); }
+/* Omuzlarıyla tam bir büst: boyu ışığa göre, alt kenarda yalnız göğsü kesilir. */
+.vitrin-acilis .g-adam { width: calc(var(--ch) * 0.47); right: 19.5%; top: calc(var(--ch) * 0.39); }
+.vitrin .g-dal1 { width: 88%; left: -14%; top: -5%; }
+.vitrin .g-dal2 { width: 62%; right: -16%; top: -8%; }
+.vitrin .g-dal3 { width: 100%; right: 0; top: -14%; }
+
+/* Kapanış: gecenin son ışığı */
+.vitrin-son { --ch: min(74svh, 112vw); left: 0; right: 0; margin-inline: auto; width: min(100%, 84rem); top: 0; transform: skewY(-2deg); }
+.vitrin-son .cam-yazi { left: 6%; top: 9%; font-size: min(18.5vw, var(--ch) * 0.29); }
+.vitrin-son .g-adam { width: calc(var(--ch) * 0.45); right: 6%; bottom: -5%; }
+
+@media (min-aspect-ratio: 1/1) {
+  .vitrin-acilis { --ch: calc(100svh - 10.5rem); left: 47vw; top: 6.4rem; width: 50vw; transform: translateX(calc(var(--kayma) * 0.6%)) skewX(calc(var(--egim) * 0.5deg)) skewY(-3deg); }
+  .vitrin-acilis .cam-yazi { left: 8%; font-size: min(12vw, 26vh); }
+  .vitrin-acilis .g-adam { width: min(25vw, 56vh); right: 5%; top: auto; bottom: -13%; }
+  .vitrin .g-dal1 { width: 78%; }
+  .vitrin .g-dal2 { width: 46%; }
+  .vitrin-son { --ch: 76svh; }
+  .vitrin-son .cam-yazi { font-size: min(13vw, 30svh); }
+  .vitrin-son .g-adam { width: min(30vw, 58svh); right: 8%; top: 22%; bottom: auto; }
+}
+
+/* ---- Fiyat pencereleri ---- */
+.pencere-yer { container-type: inline-size; }
+.pencere { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 92cqw; padding: 8cqw; color: var(--siluet); transform: skewX(calc(var(--egim) * 0.22deg)) skewY(-1.4deg); }
+.pencere .golgeler { z-index: -1; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pencere:hover .golgeler { transform: scale(1.025); }
+.pencere .golge { opacity: 0.34; }
+.pencere .p-dal1 { width: 96%; aspect-ratio: 760/620; left: -8%; top: -3%; }
+.pencere .p-dal2 { width: 74%; aspect-ratio: 620/700; right: -10%; top: -3%; }
+.pencere-fiyat { display: block; margin: 0.1em 0 0 -0.03em; font-family: var(--font-cam); font-weight: 900; font-size: 50cqw; line-height: 0.84; letter-spacing: -0.01em; white-space: nowrap; }
+.tl { margin-left: 0.1em; font-size: 0.38em; line-height: 1; vertical-align: 0.94em; }
+.pencere-sec { align-self: flex-start; padding: 0.95rem 1.5rem 0.7rem; border-radius: 999px; background: var(--siluet); color: #fff; font-weight: 600; line-height: 1.2; }
+@media (min-width: 48rem) { .pencere { min-height: 79cqw; padding: 6cqw; } }
+
+.harita:focus-visible { outline: none; }
+.numara { display: block; font-family: var(--font-cam); font-weight: 900; font-size: calc((100vw - 2.5rem) / 7.35); line-height: 0.95; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color 0.2s; }
+.numara:hover { color: var(--color-turuncu); }
+@media (min-width: 48rem) { .numara { font-size: calc((100vw - 7rem) / 7.35); } }
+
+/* ---- Cümle ---- */
+.cumle { font-size: clamp(1.95rem, 8.2vw, 4rem); line-height: 1.34; letter-spacing: -0.015em; text-wrap: pretty; }
+@media (min-aspect-ratio: 1/1) { .cumle { font-size: clamp(1.9rem, min(3.9vw, 7.4vh), 4.2rem); } }
+.soz { display: inline; padding: 0.2em 0 0.02em; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-turuncu); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; text-decoration-skip-ink: none; transition: background-color 0.2s; border-radius: 0.12em; }
+.soz[aria-expanded="true"] { background: var(--color-turuncu); color: var(--color-is); box-shadow: 0 0 0 0.1em var(--color-turuncu); text-decoration-color: transparent; }
+/* Dokunmatikte hover takılı kalmasın */
+@media (hover: hover) { .soz:hover { background: var(--color-turuncu); color: var(--color-is); box-shadow: 0 0 0 0.1em var(--color-turuncu); text-decoration-color: transparent; } }
+.ad { field-sizing: content; min-width: 4.2ch; max-width: 100%; background: none; font-weight: 600; border-bottom: 0.08em solid var(--color-turuncu); padding: 0 0.05em; line-height: 1.15; }
+.ad::placeholder { color: inherit; opacity: 0.62; font-weight: 400; }
+
+.kagit { background: #fff; color: var(--color-is); border-radius: 14px; }
+.secim { border-radius: 10px; background: #f1f1f3; transition: background-color 0.15s; cursor: pointer; }
+.secim:hover { background: #e4e5e8; }
+.secim[data-state="checked"] { background: var(--color-is); color: #fff; }
+
+/* Güneş: saati seçen sürgü */
+.gunes { -webkit-appearance: none; appearance: none; width: 100%; height: 56px; background: transparent; cursor: grab; touch-action: pan-y; }
+.gunes:active { cursor: grabbing; }
+.gunes::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #d5dae2, #f1f1f3 35%, #ffd2b0 66%, #47454c 79%, #1b1c21); }
+.gunes::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #d5dae2, #f1f1f3 35%, #ffd2b0 66%, #47454c 79%, #1b1c21); }
+.gunes::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; margin-top: -18px; border: 0; border-radius: 50%; background: var(--color-turuncu); box-shadow: 0 0 0 7px rgb(255 90 10 / 0.18); }
+.gunes::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--color-turuncu); box-shadow: 0 0 0 7px rgb(255 90 10 / 0.18); }
+.gunes:focus-visible { outline-color: var(--color-is); outline-offset: 0; border-radius: 30px; }
+
+.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0.28rem 1.6rem 0; border-radius: 999px; background: var(--color-turuncu); color: var(--color-is); font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.dugme:hover { background: var(--color-is); color: #fff; }
+.bag { font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+.bag:hover { text-decoration-thickness: 3px; text-decoration-color: var(--color-turuncu); }
+
+/* Duvara asılı baskılar; gölgeleri güneşin yönüne düşer */
+.baski { background: #fff; padding: 10px; box-shadow: calc(var(--egim) * 0.9px) 22px 34px rgb(0 0 0 / 0.26); }
+.baski img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); }
+
+.h-dis { stroke: var(--yazi); opacity: 0.16; }
+.h-ic { fill: var(--isik); }
+.h-yol { stroke: var(--siluet); }
+.h-park { fill: var(--siluet); opacity: 0.32; }
+.h-sinir { stroke: var(--color-turuncu); }
+.h-etiket { font: 600 25px var(--font-serif); fill: var(--siluet); stroke: var(--isik); stroke-width: 9px; paint-order: stroke; }
+/* İçerideki sokak adları yolların üstünde karışıyor; yalnız kenardakiler kalır. */
+.h-etiket:not(.h-etiket-dis) { display: none; }
+.h-etiket-dis { fill: var(--yazi); stroke: var(--golge); }

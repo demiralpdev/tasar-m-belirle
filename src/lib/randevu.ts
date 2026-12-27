@@ -59,11 +59,6 @@ export function gunler(simdi: Date, adet = 7): Gun[] {
   })
 }
 
-export function acikMi(simdi: Date): boolean {
-  const { dakika } = istanbulAn(simdi)
-  return dakika >= CALISMA.acilis && dakika < CALISMA.kapanis
-}
-
 // Seçilen gün ya da saat artık geçerli değilse saati düşürür; sessizce başka güne taşımaz.
 export function secimiCoz(simdi: Date, gunSecimi: string, saatSecimi: number | null) {
   const an = istanbulAn(simdi)

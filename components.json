@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/site/site.css",
+    "css": "src/tasarim1/tasarim1.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""

@@ -11,6 +11,6 @@ Hepsi Unsplash Lisansı ile (ticari kullanım serbest, atıf zorunlu değil). Ge
 - `galeri-6.jpg`: https://unsplash.com/photos/MRCdF3qUbp0
 - `kapak.webp`: https://unsplash.com/photos/Dq2CoSqalnM (arka planı silindi)
 
-Kapaktaki dal gölgesi kodla çizildi.
+Tasarım 2'deki adam gölgesi: https://unsplash.com/photos/S3GxGKyGPWM (yalnız silueti kullanıldı). Dal gölgeleri kodla çizildi.
 
 Mahalle haritası: © OpenStreetMap katkıda bulunanlar, ODbL. Haritadaki kaynak yazısı kaldırılmamalı.

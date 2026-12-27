@@ -14,7 +14,7 @@ export function Makas(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 60 100" aria-hidden="true" {...props}>
       {KOL}
       <g transform="matrix(-1 0 0 1 60 0)">{KOL}</g>
-      <circle cx="30" cy="47" r="2.6" fill="var(--makas-mil, var(--vurgu))" />
+      <circle cx="30" cy="47" r="2.6" fill="var(--makas-mil, #ff5a0a)" />
     </svg>
   )
 }

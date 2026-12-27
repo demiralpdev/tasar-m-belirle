@@ -15,12 +15,19 @@ const ETIKETLER = [
   { ad: "TEM Otoyolu", x: 560, y: 846, aci: 2, dis: true },
 ]
 
-/** Yalnız Yunus Emre Mahallesi. Renkleri sitenin CSS'i verir (.h-*). Sınır kaydırdıkça çizilir. */
-export function Harita({ className = "" }: { className?: string }) {
+/**
+ * Yalnız Yunus Emre Mahallesi. Renkleri tasarımın CSS'i verir (.h-*).
+ * giris: "ciz" sınırı kaydırdıkça çizer, "yan" mahalleyi bir kez ışık gibi yakar.
+ */
+export function Harita({ className = "", giris = "ciz" }: { className?: string; giris?: "ciz" | "yan" }) {
   const kok = useRef<HTMLAnchorElement>(null)
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        if (giris === "yan") {
+          gsap.from(".h-mahalle", { opacity: 0, duration: 1.4, ease: "power1.inOut", scrollTrigger: { trigger: kok.current, start: "top 65%", once: true } })
+          return
+        }
         gsap.from(".h-sinir", {
           drawSVG: "0%",
           ease: "none",
@@ -39,7 +46,7 @@ export function Harita({ className = "" }: { className?: string }) {
         rel="noopener noreferrer"
         aria-hidden="true"
         tabIndex={-1}
-        className="harita block overflow-hidden rounded-2xl"
+        className="harita block overflow-hidden"
       >
         <svg viewBox={`0 0 ${HARITA_BOYUT.en} ${HARITA_BOYUT.boy}`} aria-hidden="true" className="block w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
           <g className="h-dis">
@@ -48,7 +55,7 @@ export function Harita({ className = "" }: { className?: string }) {
             <path d={OTOYOL} strokeWidth="13" />
           </g>
           <clipPath id="mahalle"><path d={SINIR} /></clipPath>
-          <g>
+          <g className="h-mahalle">
             <path d={SINIR} className="h-ic" />
             <g clipPath="url(#mahalle)">
               <path d={PARK} className="h-park" />
@@ -61,7 +68,7 @@ export function Harita({ className = "" }: { className?: string }) {
             <path d={SINIR} className="h-sinir" strokeWidth="6" />
           </g>
           {ETIKETLER.map((e) => (
-            <text key={e.ad} transform={`translate(${e.x} ${e.y}) rotate(${e.aci})`} textAnchor="middle" className="h-etiket">
+            <text key={e.ad} transform={`translate(${e.x} ${e.y}) rotate(${e.aci})`} textAnchor="middle" className={`h-etiket ${e.dis ? "h-etiket-dis" : ""}`}>
               {e.ad}
             </text>
           ))}

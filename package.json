@@ -1,21 +1,19 @@
 {
-  "name": "ilbeyli-berber",
+  "name": "one-true-berber",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && TASARIM=1 vite build && TASARIM=2 vite build",
     "preview": "vite preview",
     "test": "vitest run"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@fontsource-variable/archivo": "^6.0.0",
-    "@fontsource-variable/big-shoulders": "^6.0.1",
+    "@fontsource-variable/big-shoulders": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.0",
     "@gsap/react": "^2.1.2",
-    "@mui/material": "^9.6.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "gsap": "^3.15.1",

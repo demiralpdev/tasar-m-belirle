@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { HIZMETLER } from "@/data/dukkan"
-import { acikMi, dilimler, gunler, istanbulAn, saatGecti, saatYaz, saatler, secimiCoz, waBaglantisi, randevuMesaji } from "./randevu"
+import { dilimler, gunler, istanbulAn, saatGecti, saatYaz, saatler, secimiCoz, waBaglantisi, randevuMesaji } from "./randevu"
 
 // 25 Aralık 2026 Cuma, İstanbul 10:10 (UTC+3)
 const CUMA_SABAH = new Date("2026-12-25T07:10:00Z")
@@ -46,25 +46,16 @@ describe("gunler", () => {
   })
 })
 
-describe("acikMi", () => {
-  it("08:00 ile 23:00 arasında açık, dışında kapalıdır (İstanbul saati)", () => {
-    expect(acikMi(new Date("2026-12-25T04:59:00Z"))).toBe(false) // 07:59
-    expect(acikMi(new Date("2026-12-25T05:00:00Z"))).toBe(true) // 08:00
-    expect(acikMi(new Date("2026-12-25T19:59:00Z"))).toBe(true) // 22:59
-    expect(acikMi(new Date("2026-12-25T20:00:00Z"))).toBe(false) // 23:00
-  })
-})
-
 describe("WhatsApp", () => {
   const mesaj = randevuMesaji({ ad: "  Ali Şahin ", hizmet: HIZMETLER[1], gun: "26 Aralık Cumartesi", saat: 14 * 60 + 30 })
   it("mesajda ad, hizmet, fiyat, gün ve saat bulunur", () => {
     expect(mesaj).toBe(
-      "Merhaba İlbeyli Berber, randevu almak istiyorum.\nAd: Ali Şahin\nHizmet: Saç + sakal + yıkama (750 TL)\nGün: 26 Aralık Cumartesi\nSaat: 14:30",
+      "Merhaba One True, randevu almak istiyorum.\nAd: Ali Şahin\nHizmet: Saç + sakal + yıkama (750 TL)\nGün: 26 Aralık Cumartesi\nSaat: 14:30",
     )
   })
   it("numara ve Türkçe karakterler doğru kodlanır", () => {
     const u = new URL(waBaglantisi(mesaj))
-    expect(u.origin + u.pathname).toBe("https://wa.me/905415653734")
+    expect(u.origin + u.pathname).toBe("https://wa.me/905456387071")
     expect(u.searchParams.get("text")).toBe(mesaj)
   })
 })
