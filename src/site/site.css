@@ -90,7 +90,7 @@
 .dark .kemer-ufuk { --isik: rgb(214 150 90 / 0.22); }
 .dark .kemer-gece { --isik: rgb(150 175 215 / 0.16); }
 .kemer-ust, .kemer-alt { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-baslik); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
-.kemer-ust { top: 33%; font-size: clamp(4.5rem, 27vw, 7rem); font-weight: 380; }
+.kemer-ust { top: 19%; font-size: clamp(4.5rem, 27vw, 7rem); font-weight: 380; }
 .kemer-el { position: absolute; z-index: 1; top: 0.75rem; left: 50%; height: 100%; width: auto; max-width: none; translate: -46% 0; }
 .kemer-alt { bottom: 0.9rem; z-index: 2; font-size: clamp(3rem, 17vw, 4.25rem); font-weight: 420; text-shadow: 0 0 18px var(--gomme), 0 0 6px var(--gomme); }
 @media (min-width: 48rem) {

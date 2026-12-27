@@ -39,10 +39,10 @@ function HizmetSec({ r }: { r: R }) {
   )
 }
 
-function Yaprak({ gun, kopan, bitince }: { gun: Gun; kopan?: boolean; bitince?: () => void }) {
-  const [, ay, haftaGunu] = gun.uzun.split(" ")
+function Yaprak({ gun, sira, kopan, bitince }: { gun: Gun; sira: number; kopan?: boolean; bitince?: () => void }) {
+  const haftaGunu = gun.uzun.split(" ")[2]
   const { dogus, batis } = gunes(gun.iso)
-  const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : ay
+  const yakin = gun.kisa === "Bugün" || gun.kisa === "Yarın" ? gun.kisa : `${sira} gün sonra`
   return (
     <div className={kopan ? "yaprak yaprak-kopan" : "yaprak"} onAnimationEnd={bitince}>
       <span className="text-center font-baslik text-[6.5rem] leading-none font-light tabular-nums">{gun.no}</span>
@@ -66,6 +66,8 @@ function GunSec({ r }: { r: R }) {
     r.gunSec(iso)
   }
   const ay = r.gun.uzun.split(" ")[1]
+  // Bugün dolduysa liste yarından başlar.
+  const sira = (g: Gun) => r.gunListesi.findIndex((x) => x.iso === g.iso) + (r.gunListesi[0].kisa === "Yarın" ? 1 : 0)
   return (
     <div className="takvim">
       <div className="takvim-cilt">
@@ -74,8 +76,8 @@ function GunSec({ r }: { r: R }) {
         <span aria-hidden="true" className="takvim-halka" />
       </div>
       <div className="relative" aria-hidden="true">
-        <Yaprak gun={r.gun} />
-        {eski && <Yaprak key={eski.iso} gun={eski} kopan bitince={() => setEski(null)} />}
+        <Yaprak gun={r.gun} sira={sira(r.gun)} />
+        {eski && <Yaprak key={eski.iso} gun={eski} sira={sira(eski)} kopan bitince={() => setEski(null)} />}
       </div>
       <div className="takvim-delik" aria-hidden="true" />
       <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={sec} className="grid grid-cols-7 gap-1 px-2 pb-2">
