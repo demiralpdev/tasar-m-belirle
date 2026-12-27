@@ -64,13 +64,27 @@
   .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 2vw) / 5.8, 54svh); display: flex; align-items: center; justify-content: center; }
   .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-is); }
   .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -1vw; }
-  .kapak-kol img { position: absolute; top: 1.2rem; left: 0; width: 100%; max-width: none; }
+  .kapak-kol-ic { position: absolute; top: 1.2rem; left: 0; width: 100%; }
   .kapak-bir, .kapak-iki { z-index: auto; }
   .kapak-iki { position: relative; z-index: 2; }
 }
 
+/* Gölge ve yansımalar; makas yerinden oynamaz, yalnız üstünden ışık geçer. */
+.kapak-kol-ic { position: relative; }
+.kapak-kol img { display: block; width: 100%; max-width: none; filter: contrast(1.12) drop-shadow(var(--gx, 10px) var(--gy, 16px) 14px rgb(48 34 16 / 0.45)); }
+.kol-hacim, .kol-parilti { position: absolute; inset: 0; pointer-events: none; mask-size: 100% 100%; mask-repeat: no-repeat; }
+.kol-hacim { mix-blend-mode: soft-light; background: linear-gradient(calc(var(--yon, -1) * -90deg), #fff0d2 20%, transparent 50%, #140d04 80%); }
+.kol-parilti { mix-blend-mode: overlay; background: linear-gradient(115deg, transparent 43%, rgb(255 255 255 / 0.95) 50%, transparent 57%) 130% 0 / 250% 32% no-repeat; }
+.kapak-bir, .kapak-iki { text-shadow: calc(var(--gx, 10px) * 0.45) calc(var(--gy, 16px) * 0.45) 7px rgb(48 34 16 / 0.4); }
+.huzme { --gunes: rgb(255 246 222 / 0.95); position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; mix-blend-mode: soft-light; opacity: 0.8; }
+.huzme.duvar-ufuk { --gunes: rgb(255 222 172 / 0.95); }
+@media (prefers-reduced-motion: no-preference) {
+  .kol-parilti { animation: parilti 5s ease-in-out 1.6s infinite; }
+}
+@keyframes parilti { 0% { background-position: 130% 0; } 38%, 100% { background-position: -30% 0; } }
+
 /* Kolun üstüne gelen harf parçaları açık renge döner. */
-.kapak-kopya { position: absolute; inset: -0.2em 0; padding-top: 0.2em; color: #fffdf8; pointer-events: none; mask-repeat: no-repeat; mask-size: 0 0; }
+.kapak-kopya { position: absolute; inset: -0.2em 0; padding-top: 0.2em; color: #fffdf8; text-shadow: none; pointer-events: none; mask-repeat: no-repeat; mask-size: 0 0; }
 
 /* ---- Kapağın arkası: güneş alan sıvalı duvar ---- */
 .duvar {

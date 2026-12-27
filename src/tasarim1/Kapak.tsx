@@ -40,7 +40,7 @@ export function Kapak() {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         // Tek açılış hareketi: kol aşağıdan kalkar, harfler arkasından yükselir.
         gsap.from(".harf", { yPercent: 70, autoAlpha: 0, duration: 0.9, stagger: 0.06, ease: "power4.out" })
-        gsap.from(".kapak-kol img", { yPercent: 22, duration: 1.1, ease: "power4.out" })
+        gsap.from(".kapak-kol-ic", { yPercent: 22, duration: 1.1, ease: "power4.out" })
         gsap.from(".kapak-kopya", { autoAlpha: 0, duration: 0.4, delay: 1.25 })
         // Kaydırınca katmanlar farklı hızda ayrılır.
         gsap
@@ -53,6 +53,8 @@ export function Kapak() {
     { scope: kok },
   )
 
+  const maske = { maskImage: `url(${KAPAK_FOTO})`, WebkitMaskImage: `url(${KAPAK_FOTO})` }
+
   return (
     <section id="acilis" ref={kok}>
       <h1 className="sr-only">
@@ -63,11 +65,15 @@ export function Kapak() {
         <div className="kapak-sahne">
           <span className="kapak-bir">{harfler("İLBEYLİ")}</span>
           <div className="kapak-kol">
-            <img ref={kol} src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
+            <div className="kapak-kol-ic">
+              <img ref={kol} src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" />
+              <span className="kol-hacim" style={maske} />
+              <span className="kol-parilti" style={maske} />
+            </div>
           </div>
           <span className="kapak-iki">
             {harfler("BERBER")}
-            <span ref={kopya} className="kapak-kopya" style={{ maskImage: `url(${KAPAK_FOTO})`, WebkitMaskImage: `url(${KAPAK_FOTO})` }}>
+            <span ref={kopya} className="kapak-kopya" style={maske}>
               {[..."BERBER"].map((h, i) => <span key={i} className="inline-block">{h}</span>)}
             </span>
           </span>
