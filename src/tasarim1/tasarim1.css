@@ -52,9 +52,9 @@
 @media (min-width: 48rem) { .kapak { --alt: 7rem; } }
 @media (min-aspect-ratio: 1/1) {
   .kapak { --alt: 7rem; }
-  .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 9vw) / 5.8, 54svh); display: flex; align-items: center; justify-content: center; }
+  .kapak-sahne { --kol: calc((var(--h) - 1.2rem) * 1.1 / 2.294); --f: min((100vw - 6rem - var(--kol) + 2vw) / 5.8, 54svh); display: flex; align-items: center; justify-content: center; }
   .kapak-bir, .kapak-iki { position: static; flex: none; z-index: 0; font-size: var(--f); color: var(--color-turuncu); }
-  .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -4.5vw; }
+  .kapak-kol { position: relative; left: auto; top: auto; flex: none; height: 100%; margin-inline: -1vw; }
   .kapak-kol img { position: absolute; top: 1.2rem; left: 0; width: 100%; max-width: none; }
   .kapak-bir, .kapak-iki { z-index: auto; }
   .kapak-iki { position: relative; z-index: 2; }
