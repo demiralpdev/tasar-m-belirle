@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react"
+import ButtonBase from "@mui/material/ButtonBase"
+import { Check, Droplets, MessageCircle, Scissors } from "lucide-react"
+import { motion } from "motion/react"
 import { RadioGroup, Tabs } from "radix-ui"
-import { MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -25,16 +27,32 @@ function Uyari({ id, children }: { id?: string; children: string }) {
   return <p id={id} role="alert" className="my-2 text-sm font-medium text-hata empty:hidden">{children}</p>
 }
 
+/** İki hizmet yan yana iki karo; seçim zemini birinden ötekine kayar. */
 function HizmetSec({ r }: { r: R }) {
   return (
-    <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className={`${kart} px-4 [&>button~button]:border-t [&>button~button]:border-cizgi`}>
-      {HIZMETLER.map((h) => (
-        <RadioGroup.Item key={h.id} value={h.id} className="group flex h-14 w-full cursor-pointer items-center gap-3 text-left">
-          <span aria-hidden="true" className="grid size-5 flex-none place-items-center rounded-full border border-soluk/50 group-data-[state=checked]:border-[6px] group-data-[state=checked]:border-secili" />
-          <span className="flex-1 text-[0.95rem] font-medium">{h.ad}</span>
-          <span className="text-[0.95rem] font-semibold whitespace-nowrap tabular-nums">{h.fiyat} ₺</span>
-        </RadioGroup.Item>
-      ))}
+    <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className="grid grid-cols-2 gap-2.5">
+      {HIZMETLER.map((h) => {
+        const secili = r.hizmet.id === h.id
+        const Simge = h.id === "yikamali" ? Droplets : Scissors
+        return (
+          <RadioGroup.Item key={h.id} value={h.id} asChild>
+            {/* MUI ButtonBase: parmağın değdiği yerden yayılan dalga. */}
+            <ButtonBase focusRipple className={`min-h-36 rounded-2xl bg-yuzey text-left shadow-kart ${secili ? "z-10 text-secili-yazi" : ""}`}>
+              {secili && <motion.span layoutId="hizmet-secili" aria-hidden="true" className="absolute inset-0 rounded-2xl bg-secili" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
+              <span className="relative flex size-full flex-col items-start gap-2.5 self-stretch p-3.5">
+                <span className="flex w-full items-center justify-between">
+                  <Simge aria-hidden="true" className="size-6" strokeWidth={1.6} />
+                  <span aria-hidden="true" className={`grid size-5 place-items-center rounded-full border ${secili ? "border-current" : "border-soluk/40"}`}>
+                    {secili && <Check className="size-3.5" strokeWidth={3} />}
+                  </span>
+                </span>
+                <span className="text-[0.9rem] leading-snug font-medium">{h.ad}</span>
+                <span className="mt-auto font-baslik text-4xl leading-none font-extrabold whitespace-nowrap tabular-nums">{h.fiyat} ₺</span>
+              </span>
+            </ButtonBase>
+          </RadioGroup.Item>
+        )
+      })}
     </RadioGroup.Root>
   )
 }

@@ -7,27 +7,6 @@ import { CALISMA, DUKKAN, DUKKAN_FOTO, GALERI, TEMSILI_FOTOGRAF } from "@/data/d
 import { saatYaz, waBaglantisi } from "@/lib/randevu"
 import { Kelime } from "./Kapak"
 
-/** Çapraz geçen iki şerit. */
-export function Seritler() {
-  const sozler = [`${saatYaz(CALISMA.acilis)} – ${saatYaz(CALISMA.kapanis)}`, "Saç", "Sakal", "Yıkama", DUKKAN.mahalle]
-  const serit = (sinif: string, sira: string[]) => (
-    <p className={`serit ${sinif}`}>
-      {sira.map((soz) => (
-        <span key={soz} className="flex items-center gap-4 whitespace-nowrap">
-          {soz}
-          <Makas className="h-5 rotate-90" />
-        </span>
-      ))}
-    </p>
-  )
-  return (
-    <div aria-hidden="true" className="seritler">
-      {serit("serit-alt", [...sozler].reverse())}
-      {serit("serit-ust", sozler)}
-    </div>
-  )
-}
-
 export function Dukkan() {
   return (
     <section aria-labelledby="dukkan-baslik" className="pt-6 md:pt-10">

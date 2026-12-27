@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { useGSAP } from "@gsap/react"
+import gsap from "gsap"
 import { Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CALISMA, DUKKAN, KAPAK_FOTO } from "@/data/dukkan"
 import { gunes } from "@/lib/gunes"
 import { acikMi, istanbulAn, saatYaz } from "@/lib/randevu"
 
-/** Kelime, afişin enini tam dolduracak biçimde dizilir. */
+/** Kelime, bulunduğu yerin enini tam dolduracak biçimde dizilir. */
 export function Kelime({ yazi, className }: { yazi: string; className: string }) {
   return (
-    <svg viewBox="0 0 1000 350" className={`afis-kelime ${className}`}>
+    <svg viewBox="0 0 1000 350" className={`dev-kelime ${className}`}>
       <text x="0" y="344" textLength="1000" lengthAdjust="spacingAndGlyphs">{yazi}</text>
     </svg>
   )
@@ -23,7 +25,7 @@ function useSimdi() {
   return simdi
 }
 
-/** Afişteki ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
+/** Kapaktaki ışık İstanbul saatine uyar: sabah soldan, akşam sağdan, gece ay ışığı. */
 function isik(simdi: Date) {
   const an = istanbulAn(simdi)
   const { dogus, batis } = gunes(an.iso)
@@ -38,22 +40,34 @@ export function Kapak() {
   const simdi = useSimdi()
   const acik = acikMi(simdi)
   const { vakit, x, y } = isik(simdi)
+  const sahne = useRef<HTMLDivElement>(null)
+
+  // Açılışta bir kez: isim yerine oturur, el makasla yükselir.
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({ defaults: { duration: 0.7, ease: "power3.out" } })
+          .from(".sahne-ust", { y: 18, opacity: 0 })
+          .from(".sahne-el", { y: 48, opacity: 0 }, "-=0.45")
+          .from(".sahne-alt", { y: 18, opacity: 0 }, "-=0.5")
+      })
+    },
+    { scope: sahne },
+  )
 
   return (
-    <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-24">
+    <section id="acilis" className="relative px-4 pt-19 md:px-10 md:pt-24">
+      <div aria-hidden="true" className={`isik isik-${vakit}`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties} />
       <h1 className="sr-only">{DUKKAN.ad}</h1>
-      <div className="mx-auto grid max-w-5xl gap-x-14 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
-        {/* Afiş: makas ismi ortasından keser, el iki kelimenin arasından yükselir. */}
-        <div aria-hidden="true" className={`afis afis-${vakit} md:order-2`} style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}>
-          <div className="afis-ust">
-            <Kelime yazi="İLBEYLİ" className="kesik-ust" />
-            <Kelime yazi="İLBEYLİ" className="kesik-alt" />
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="kesik-cizgi">
-              <line x1="0" y1="70" x2="100" y2="52" vectorEffect="non-scaling-stroke" />
-            </svg>
+      <div className="relative mx-auto grid max-w-5xl gap-x-14 md:grid-cols-[minmax(0,1fr)_24rem] md:items-end">
+        {/* İsim, el ve makas doğrudan sayfanın üstünde durur; çerçeve yok. */}
+        <div ref={sahne} aria-hidden="true" className="sahne md:order-2">
+          <Kelime yazi="İLBEYLİ" className="sahne-ust" />
+          <div className="sahne-el">
+            <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="foto" />
           </div>
-          <img src={KAPAK_FOTO} alt="" width={1100} height={2523} fetchPriority="high" className="afis-el el-gelis foto" />
-          <Kelime yazi="BERBER" className="afis-alt" />
+          <Kelime yazi="BERBER" className="sahne-alt" />
         </div>
         <div className="mt-4 px-1 md:order-1 md:mt-0 md:pb-6">
           <p className="hidden font-baslik text-7xl leading-[0.95] font-extrabold md:block">Saç ve sakal, mahallende.</p>
