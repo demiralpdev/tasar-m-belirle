@@ -34,8 +34,8 @@ export function UstBar() {
         </nav>
       </header>
       <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-is bg-krem p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-        <Button asChild className="h-13 flex-1 text-base font-bold"><a href="./randevu.html">Randevu al</a></Button>
-        <Button asChild variant="outline" className="h-13 border-2 border-is px-6 text-base font-bold">
+        <Button asChild className="h-12 flex-1 rounded-xl px-2 text-[0.9rem] font-bold max-[22rem]:text-[0.78rem]"><a href="./randevu.html">Randevu almak için dokunun</a></Button>
+        <Button asChild variant="outline" className="h-12 rounded-xl border border-is px-4 text-[0.9rem] font-bold">
           <a href={`tel:${DUKKAN.telefon}`}><Phone aria-hidden="true" /> Ara</a>
         </Button>
       </div>

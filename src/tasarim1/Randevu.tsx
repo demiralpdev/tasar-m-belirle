@@ -17,7 +17,7 @@ function Zemin({ grup }: { grup: string }) {
     <RadioGroup.Indicator asChild>
       <motion.span
         layoutId={grup}
-        className="absolute -inset-0.5 -z-10 rounded-lg bg-is"
+        className="absolute -inset-0.5 -z-10 rounded-lg bg-is max-md:-inset-px max-md:rounded-xl"
         transition={{ type: "spring", stiffness: 520, damping: 40 }}
       />
     </RadioGroup.Indicator>
@@ -25,12 +25,12 @@ function Zemin({ grup }: { grup: string }) {
 }
 
 const kutu =
-  "relative isolate rounded-lg border-2 border-cizgi bg-krem transition-colors hover:border-is data-[state=checked]:border-is data-[state=checked]:text-krem"
+  "relative isolate rounded-lg border-2 border-cizgi bg-krem transition-colors hover:border-is data-[state=checked]:border-is data-[state=checked]:text-krem max-md:rounded-xl max-md:border max-md:shadow-[0_1px_2px_rgb(48_36_22/0.08)]"
 
 function Bolum({ baslik, children }: { baslik: string; children: ReactNode }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-3 text-lg font-bold">{baslik}</legend>
+      <legend className="mb-3 text-lg font-bold max-md:mb-2 max-md:text-base">{baslik}</legend>
       {children}
     </fieldset>
   )
@@ -47,13 +47,13 @@ function SaatSec({ r }: { r: R }) {
   const dilim = acik.find((d) => d.id === secilen) ?? acik[0]
   return (
     <Tabs value={dilim.id} onValueChange={setSecilen}>
-      <TabsList className="h-13! w-full gap-1 bg-krem p-1">
+      <TabsList className="h-13! w-full gap-1 bg-krem p-1 max-md:h-11! max-md:rounded-xl">
         {r.dilimListesi.map((d) => (
           <TabsTrigger
             key={d.id}
             value={d.id}
             disabled={!d.saatler.length}
-            className="h-full text-[0.95rem] font-semibold max-[22rem]:text-[0.8rem] data-active:bg-sis data-active:shadow-none!"
+            className="h-full text-[0.95rem] font-semibold max-md:rounded-lg max-md:text-sm max-[22rem]:text-[0.8rem] data-active:bg-sis data-active:shadow-none!"
           >
             {d.ad}
           </TabsTrigger>
@@ -63,7 +63,7 @@ function SaatSec({ r }: { r: R }) {
         {acik.map((d) => (
           <TabsContent key={d.id} value={d.id} tabIndex={-1} className="grid grid-cols-4 gap-2 sm:grid-cols-6">
             {d.saatler.map((s) => (
-              <RadioGroup.Item key={s} value={String(s)} className={`${kutu} h-13 text-base font-semibold tabular-nums`}>
+              <RadioGroup.Item key={s} value={String(s)} className={`${kutu} h-13 text-base font-semibold tabular-nums max-md:h-11 max-md:text-[0.95rem]`}>
                 <Zemin grup={grup} />
                 {saatYaz(s)}
               </RadioGroup.Item>
@@ -77,7 +77,7 @@ function SaatSec({ r }: { r: R }) {
 
 function Satir({ ad, deger }: { ad: string; deger: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-cizgi py-2.5">
+    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-cizgi py-2.5 max-md:py-2">
       <dt className="text-sm text-celik">{ad}</dt>
       <motion.dd key={deger} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="min-w-0 text-right font-semibold break-words">
         {deger || "—"}
@@ -102,17 +102,17 @@ export function Randevu() {
   }
 
   return (
-    <section id="randevu" aria-labelledby="randevu-baslik" className="bg-sis px-5 pt-8 pb-16 md:px-12 md:pt-16 md:pb-28">
-      <h1 id="randevu-baslik" className="font-dev text-6xl leading-[0.9] font-black md:text-8xl">Sıranı ayır.</h1>
-      <form onSubmit={gonder} noValidate className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 xl:grid-cols-[minmax(0,44rem)_24rem] xl:justify-between">
-        <div className="grid min-w-0 gap-10">
+    <section id="randevu" aria-labelledby="randevu-baslik" className="bg-sis px-5 pt-8 pb-16 max-md:px-4 max-md:pt-5 max-md:pb-10 md:px-12 md:pt-16 md:pb-28">
+      <h1 id="randevu-baslik" className="font-dev text-6xl leading-[0.9] font-black max-md:text-4xl md:text-8xl">Sıranı ayır.</h1>
+      <form onSubmit={gonder} noValidate className="mt-10 grid gap-10 max-md:mt-5 max-md:gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 xl:grid-cols-[minmax(0,44rem)_24rem] xl:justify-between">
+        <div className="grid min-w-0 gap-10 max-md:gap-6">
           <Bolum baslik="Ne yapılacak?">
             <RadioGroup.Root aria-label="İşlem" value={r.hizmet.id} onValueChange={r.hizmetSec} className="grid gap-2">
               {HIZMETLER.map((h) => (
-                <RadioGroup.Item key={h.id} value={h.id} className={`${kutu} flex items-center justify-between gap-4 px-5 py-4 text-left`}>
+                <RadioGroup.Item key={h.id} value={h.id} className={`${kutu} flex items-center justify-between gap-4 px-5 py-4 text-left max-md:min-h-14 max-md:px-4 max-md:py-2.5`}>
                   <Zemin grup={hizmetGrup} />
-                  <span className="text-lg font-semibold">{h.ad}</span>
-                  <span className="font-dev text-5xl leading-none font-black whitespace-nowrap tabular-nums md:text-6xl">{h.fiyat} ₺</span>
+                  <span className="text-lg font-semibold max-md:text-[0.95rem]">{h.ad}</span>
+                  <span className="font-dev text-5xl leading-none font-black whitespace-nowrap tabular-nums max-md:text-2xl md:text-6xl">{h.fiyat} ₺</span>
                 </RadioGroup.Item>
               ))}
             </RadioGroup.Root>
@@ -127,10 +127,10 @@ export function Randevu() {
           <Bolum baslik="Hangi gün?">
             <RadioGroup.Root aria-label="Gün" orientation="horizontal" value={r.gun.iso} onValueChange={r.gunSec} className="grid grid-cols-7 gap-1.5 sm:gap-2">
               {r.gunListesi.map((g) => (
-                <RadioGroup.Item key={g.iso} value={g.iso} aria-label={`${g.kisa}, ${g.uzun}`} className={`${kutu} grid h-17 content-center justify-items-center`}>
+                <RadioGroup.Item key={g.iso} value={g.iso} aria-label={`${g.kisa}, ${g.uzun}`} className={`${kutu} grid h-17 content-center justify-items-center max-md:h-14`}>
                   <Zemin grup={gunGrup} />
-                  <span className="text-xs font-medium">{g.kisa}</span>
-                  <span className="font-dev text-2xl leading-tight font-extrabold">{g.no}</span>
+                  <span className="text-xs font-medium max-md:text-[0.68rem]">{g.kisa}</span>
+                  <span className="font-dev text-2xl leading-tight font-extrabold max-md:text-lg">{g.no}</span>
                 </RadioGroup.Item>
               ))}
             </RadioGroup.Root>
@@ -144,12 +144,12 @@ export function Randevu() {
           </Bolum>
 
           <div>
-            <Label htmlFor="ad" className="mb-3 text-lg font-bold">Adın ne?</Label>
+            <Label htmlFor="ad" className="mb-3 text-lg font-bold max-md:mb-2 max-md:text-base">Adın ne?</Label>
             <Input
               ref={adRef} id="ad" name="ad" autoComplete="name" enterKeyHint="send" maxLength={60}
               value={r.ad} onChange={(e) => r.adYaz(e.target.value)} placeholder="Ad soyad"
               aria-invalid={r.adUyarisi ? true : undefined} aria-describedby="ad-uyari"
-              className="h-14 border-2 border-cizgi bg-krem px-4 text-lg md:text-lg"
+              className="h-14 border-2 border-cizgi bg-krem px-4 text-lg max-md:h-12 max-md:rounded-xl max-md:border max-md:text-base md:text-lg"
             />
             <Uyari id="ad-uyari">{r.adUyarisi}</Uyari>
           </div>
@@ -161,9 +161,9 @@ export function Randevu() {
           animate={r.gonderilen ? { rotate: -2, y: -6 } : { rotate: 0, y: 0 }}
           transition={{ type: "spring", stiffness: 180, damping: 12 }}
         >
-          <div className="fis bg-krem px-6 pt-7 pb-9">
-            <p className="flex items-center gap-2 font-dev text-3xl font-black">
-              <Makas className="h-9" /> <span>İLBEYLİ BERBER</span>
+          <div className="fis bg-krem px-6 pt-7 pb-9 max-md:px-4 max-md:pt-4 max-md:pb-6">
+            <p className="flex items-center gap-2 font-dev text-3xl font-black max-md:text-xl">
+              <Makas className="h-9 max-md:h-7" /> <span>İLBEYLİ BERBER</span>
             </p>
             <dl className="mt-4">
               <Satir ad="İşlem" deger={r.hizmet.ad} />
@@ -173,11 +173,11 @@ export function Randevu() {
             </dl>
             <p className="flex items-baseline justify-between pt-4 pb-5">
               <span className="text-sm text-celik">Tutar</span>
-              <motion.span key={r.hizmet.fiyat} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-dev text-5xl leading-none font-black">
+              <motion.span key={r.hizmet.fiyat} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-dev text-5xl leading-none font-black max-md:text-3xl">
                 {r.hizmet.fiyat} ₺
               </motion.span>
             </p>
-            <Button type="submit" className="h-14 w-full text-base font-bold hover:bg-is/85">
+            <Button type="submit" className="h-14 w-full text-base font-bold hover:bg-is/85 max-md:h-12 max-md:rounded-xl max-md:text-[0.95rem]">
               <MessageCircle aria-hidden="true" /> WhatsApp’tan gönder
             </Button>
             <p className="mt-3 text-sm text-celik" aria-live="polite">

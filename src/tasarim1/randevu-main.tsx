@@ -23,7 +23,7 @@ createRoot(document.getElementById("root")!).render(
       <Randevu />
     </main>
     <footer className="bg-tas px-5 py-10 md:px-12">
-      <a href={`tel:${DUKKAN.telefon}`} className="flex items-center gap-2 py-1 font-dev text-3xl font-black tabular-nums">
+      <a href={`tel:${DUKKAN.telefon}`} className="flex items-center gap-2 py-1 font-dev text-3xl font-black tabular-nums max-md:text-2xl">
         <Phone aria-hidden="true" className="size-6" /> {DUKKAN.telefonYazi}
       </a>
       <p className="mt-2 text-sm">
