@@ -71,6 +71,7 @@
   :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background font-sans text-foreground antialiased; background-image: var(--siva); background-size: 256px; background-blend-mode: soft-light; }
+  main { overflow-x: clip; }
   h1, h2 { font-family: var(--font-baslik); font-weight: 800; text-wrap: balance; }
 }
 
@@ -94,7 +95,7 @@
 .harf { display: inline-block; }
 
 /* El: fotoğrafın tamamı, kol kesilmeden aşağıdaki levhanın altına girer. */
-.el-sahne { grid-area: el; --el-boy: clamp(23rem, calc(100svh - 22rem), 36rem); position: relative; height: var(--el-boy); width: calc(var(--el-boy) * 1100 / 2523); margin-top: 0.75rem; left: 3%; }
+.el-sahne { grid-area: el; --el-boy: clamp(21rem, calc(100svh - 25.5rem), 36rem); position: relative; height: var(--el-boy); width: calc(var(--el-boy) * 1100 / 2523); margin-top: 0.75rem; left: 3%; }
 .el-govde { position: absolute; inset: 0; filter: drop-shadow(var(--gx) var(--gy) 12px var(--golge-renk)); }
 .el-parca { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 38.36% 21.64%; user-select: none; filter: grayscale(1) sepia(0.18) contrast(1.28) brightness(0.84); }
 .makas-dugme { position: absolute; inset: 0 0 auto; height: 36%; cursor: pointer; border-radius: 1rem; }

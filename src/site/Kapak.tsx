@@ -112,7 +112,7 @@ export function Kapak() {
       id="acilis"
       onPointerMove={isikGezdir}
       onPointerDown={isikGezdir}
-      className={`duvar duvar-${vakit} px-4 pt-19 md:px-10 md:pt-20`}
+      className={`duvar duvar-${vakit} px-4 pt-22 md:px-10 md:pt-24`}
       style={{ "--yon": yon, "--egim": `${egim}deg` } as CSSProperties}
     >
       <div aria-hidden="true" className="duvar-doku" />
@@ -135,7 +135,7 @@ export function Kapak() {
               <a href={`tel:${DUKKAN.telefon}`}><Phone aria-hidden="true" /> Ara</a>
             </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm md:justify-start">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 text-[0.8rem] md:justify-start md:gap-x-4 md:text-sm">
             <p className="flex items-center gap-2 rounded-full bg-yuzey py-1.5 pr-3.5 pl-3 font-semibold shadow-sm">
               <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "nabiz bg-vurgu" : "bg-soluk/50"}`} />
               {acik ? `Şu an açık, ${saatYaz(CALISMA.kapanis)}’e kadar` : `Şu an kapalı, ${saatYaz(CALISMA.acilis)}’de açılır`}
