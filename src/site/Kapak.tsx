@@ -80,7 +80,7 @@ export function Kapak() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
             <p className="flex items-center gap-2 font-medium">
-              <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "bg-altin" : "bg-soluk/50"}`} />
+              <span aria-hidden="true" className={`size-2 rounded-full ${acik ? "bg-yosun" : "bg-soluk/50"}`} />
               {acik ? `Şu an açık, ${saatYaz(CALISMA.kapanis)}’e kadar` : `Şu an kapalı, ${saatYaz(CALISMA.acilis)}’de açılır`}
             </p>
             <p className="text-soluk md:hidden">{DUKKAN.mahalle}</p>

@@ -10,36 +10,34 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---- Renkler ----
-   Fildişi zemin, obsidyen siyahı, tek vurgu olarak şampanya altını.
-   Koyu temada saf siyah ve saf beyaz yok; derinlik yüzey açıklığıyla verilir. */
+   İlk sürümün taş ve adaçayı tonu: zifiri siyah, saf beyaz ve geniş koyu bloklar yok. */
 :root {
-  --zemin: #f7f5f1;
-  --yuzey: #ffffff;
-  --gomme: #efece6;
-  --murekkep: #17161a;
-  --soluk: #625e57;
-  --cizgi: rgb(23 22 26 / 0.1);
-  --altin: #826533;
-  --altin-acik: #d6bc8a;
-  --secili: #17161a;
-  --secili-yazi: #e8d3a6;
+  --zemin: #f4f4ee;
+  --yuzey: #fbfbf7;
+  --gomme: #e9eae1;
+  --murekkep: #2a2e28;
+  --soluk: #60665a;
+  --cizgi: rgb(42 46 40 / 0.1);
+  --yosun: #5b6e4f;
+  --secili: #56694b;
+  --secili-yazi: #f7f7f0;
   --hata: #a1362a;
-  --cilt: #17161a;
-  --golge: 0 0 0 1px rgb(60 48 24 / 0.06), 0 1px 2px rgb(60 48 24 / 0.05), 0 14px 34px -18px rgb(60 48 24 / 0.22);
+  --cilt: #e1e6d8;
+  --golge: 0 0 0 1px rgb(42 52 36 / 0.07), 0 1px 2px rgb(42 52 36 / 0.04), 0 12px 30px -20px rgb(42 52 36 / 0.22);
 }
 .dark {
-  --zemin: #0f0f11;
-  --yuzey: #18181b;
-  --gomme: #222226;
-  --murekkep: #eeeae2;
-  --soluk: #a29d94;
+  --zemin: #171916;
+  --yuzey: #1e211c;
+  --gomme: #272a24;
+  --murekkep: #e3e4da;
+  --soluk: #9fa596;
   --cizgi: rgb(255 255 255 / 0.09);
-  --altin: #d6bc8a;
-  --secili: #d6bc8a;
-  --secili-yazi: #17161a;
+  --yosun: #a9bd9b;
+  --secili: #a9bd9b;
+  --secili-yazi: #1c2018;
   --hata: #ee9a8d;
-  --cilt: #222226;
-  --golge: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(214 188 138 / 0.14);
+  --cilt: #2a2f25;
+  --golge: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(169 189 155 / 0.13);
 }
 
 @theme inline {
@@ -51,7 +49,7 @@
   --color-murekkep: var(--murekkep);
   --color-soluk: var(--soluk);
   --color-cizgi: var(--cizgi);
-  --color-altin: var(--altin);
+  --color-yosun: var(--yosun);
   --color-hata: var(--hata);
   --color-background: var(--zemin);
   --color-foreground: var(--murekkep);
@@ -72,30 +70,30 @@
 
 @layer base {
   * { @apply border-border; }
-  :focus-visible { outline: 2px solid var(--altin); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--yosun); outline-offset: 2px; }
   html { color-scheme: light; scroll-padding-top: 64px; -webkit-tap-highlight-color: transparent; }
   html.dark { color-scheme: dark; }
   body { @apply bg-background font-sans text-foreground antialiased; }
-  h1, h2 { font-family: var(--font-baslik); font-weight: 850; text-wrap: balance; }
+  h1, h2 { font-family: var(--font-baslik); font-weight: 800; text-wrap: balance; }
 }
 
-.foto { filter: grayscale(1) contrast(1.04); }
-.dark .foto { filter: grayscale(1) contrast(1.04) brightness(0.86); }
+.foto { filter: grayscale(0.8) contrast(0.95) brightness(1.05); }
+.dark .foto { filter: grayscale(0.8) contrast(0.95) brightness(0.9); }
 
 /* ---- Kapak: isim, el ve makas sayfanın kendisinde durur. Işığın yeri ve rengi İstanbul saatinden gelir. ---- */
 .isik {
-  --isik: rgb(214 188 138 / 0.34);
+  --isik: rgb(156 178 132 / 0.3);
   position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(70% 55% at var(--x) var(--y), var(--isik), transparent 72%);
   mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 .isik-ufuk { --isik: rgb(226 150 82 / 0.26); }
 .isik-gece { --isik: rgb(128 154 204 / 0.2); }
-.dark .isik { --isik: rgb(232 214 178 / 0.13); }
+.dark .isik { --isik: rgb(169 189 155 / 0.13); }
 .dark .isik-ufuk { --isik: rgb(226 150 82 / 0.18); }
 .dark .isik-gece { --isik: rgb(148 172 214 / 0.14); }
-.dev-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 900; }
-.sahne { width: 100%; max-width: 26rem; margin-inline: auto; color: var(--murekkep); }
+.dev-kelime { display: block; width: 100%; overflow: visible; fill: currentColor; font-family: var(--font-baslik); font-size: 368px; font-weight: 850; }
+.sahne { width: 100%; max-width: 22rem; margin-inline: auto; color: var(--murekkep); }
 .sahne-el { height: 15rem; margin-top: 0.5rem; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
 .sahne-el img { position: relative; left: 3%; height: 22rem; width: auto; max-width: none; }
 .sahne-alt { position: relative; margin-top: -4.25rem; }
@@ -104,10 +102,13 @@
   .sahne-el img { height: min(34rem, 74svh); }
 }
 
+/* Sayfa sonundaki isim yazı değil, zemindeki bir iz gibi durur. */
+.iz { color: color-mix(in oklab, var(--yosun) 38%, var(--zemin)); }
+
 /* ---- Duvar takvimi ---- */
 .takvim { overflow: hidden; border-radius: 1.25rem; background: var(--yuzey); box-shadow: var(--golge); }
-.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--altin-acik); border-bottom: 1px solid rgb(214 188 138 / 0.55); }
-.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--altin-acik); box-shadow: inset 0 1px 3px rgb(60 40 0 / 0.55); }
+.takvim-cilt { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.25rem; background: var(--cilt); color: var(--murekkep); }
+.takvim-halka { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--yosun); box-shadow: inset 0 1px 3px rgb(20 30 12 / 0.45); }
 .yaprak { position: relative; display: grid; grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 0.9rem 1.25rem 1rem; background: var(--yuzey); text-align: left; }
 @media (prefers-reduced-motion: no-preference) {
   .yaprak { animation: belir 0.25s ease-out; }
@@ -125,8 +126,8 @@
 .h-dis { stroke: var(--cizgi); }
 .h-ic { fill: var(--gomme); }
 .h-yol { stroke: var(--yuzey); }
-.h-park { fill: color-mix(in oklab, var(--altin) 28%, var(--gomme)); }
-.h-sinir { stroke: var(--altin); }
+.h-park { fill: color-mix(in oklab, var(--yosun) 28%, var(--gomme)); }
+.h-sinir { stroke: var(--yosun); }
 .h-etiket { font: 600 23px var(--font-sans); fill: var(--murekkep); stroke: var(--yuzey); stroke-width: 6px; paint-order: stroke; }
 
 /* ---- Masadaki baskılar ---- */

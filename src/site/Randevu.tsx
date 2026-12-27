@@ -37,7 +37,7 @@ function HizmetSec({ r }: { r: R }) {
         return (
           <RadioGroup.Item key={h.id} value={h.id} asChild>
             {/* MUI ButtonBase: parmağın değdiği yerden yayılan dalga. */}
-            <ButtonBase focusRipple className={`min-h-36 rounded-2xl bg-yuzey text-left shadow-kart ${secili ? "z-10 text-secili-yazi" : ""}`}>
+            <ButtonBase focusRipple className={`min-h-32 rounded-2xl bg-yuzey text-left shadow-kart ${secili ? "z-10 text-secili-yazi" : ""}`}>
               {secili && <motion.span layoutId="hizmet-secili" aria-hidden="true" className="absolute inset-0 rounded-2xl bg-secili" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} />}
               <span className="relative flex size-full flex-col items-start gap-2.5 self-stretch p-3.5">
                 <span className="flex w-full items-center justify-between">
@@ -66,7 +66,7 @@ function Yaprak({ gun, sira }: { gun: Gun; sira: number }) {
       <span className="text-center font-baslik text-[7.5rem] leading-none font-black tabular-nums">{gun.no}</span>
       <span className="min-w-0">
         <span className="block font-baslik text-4xl leading-none font-extrabold">{haftaGunu}</span>
-        <span className="mt-0.5 block text-sm font-semibold text-altin">{yakin}</span>
+        <span className="mt-0.5 block text-sm font-semibold text-yosun">{yakin}</span>
         <span className="mt-2 block border-t border-cizgi pt-2 text-xs leading-relaxed text-soluk tabular-nums">
           Gün doğumu {saatYaz(dogus)}
           <span className="block">Gün batımı {saatYaz(batis)}</span>
