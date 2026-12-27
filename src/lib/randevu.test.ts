@@ -51,7 +51,7 @@ describe("ayBasligi", () => {
     expect(ayBasligi(gunler(new Date("2026-12-10T07:10:00Z")))).toBe("Aralık 2026")
   })
   it("takvim yıl değiştiriyorsa iki yılı da yazar", () => {
-    expect(ayBasligi(gunler(CUMA_SABAH))).toBe("Aralık 2026 – Ocak 2027")
+    expect(ayBasligi(gunler(new Date("2026-12-27T07:10:00Z")))).toBe("Aralık 2026 – Ocak 2027")
   })
   it("aynı yıl içinde iki aya yayılıyorsa yılı bir kez yazar", () => {
     expect(ayBasligi(gunler(new Date("2027-03-29T07:10:00Z")))).toBe("Mart – Nisan 2027")

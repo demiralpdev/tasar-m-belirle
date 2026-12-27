@@ -23,7 +23,7 @@ function Durum() {
 export function Kapak() {
   return (
     <section id="acilis" className="px-4 pt-18 md:px-10 md:pt-22">
-      <div className="relative isolate h-[min(24rem,48svh)] min-h-72 overflow-hidden rounded-3xl bg-gomme md:h-[min(34rem,70svh)]">
+      <div className="relative isolate mx-auto h-[min(24rem,48svh)] max-w-5xl min-h-72 overflow-hidden rounded-3xl bg-gomme md:h-[min(34rem,70svh)]">
         <img src={dal} alt="" aria-hidden="true" className="dal pointer-events-none absolute -top-6 -right-8 w-4/5 max-w-120" />
         {/* Bileğin kesik ucu panelin altından taşar, görünmez. */}
         <img
@@ -32,10 +32,10 @@ export function Kapak() {
           width={1100}
           height={2523}
           fetchPriority="high"
-          className="el-gelis foto absolute top-5 right-[3%] w-[42%] max-w-72 md:right-[12%]"
+          className="el-gelis foto absolute top-4 right-[5%] h-full w-auto max-w-none md:right-[12%]"
         />
         <div className="absolute inset-y-0 left-0 flex w-3/5 flex-col justify-end p-5 md:justify-center md:p-14">
-          <h1 className="text-[clamp(2.5rem,12.5vw,3.25rem)] leading-[0.98] md:text-7xl">
+          <h1 className="text-[clamp(2.25rem,11vw,3rem)] leading-[0.98] md:text-7xl">
             İlbeyli <span className="block">Berber</span>
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-soluk md:text-lg">
@@ -49,7 +49,7 @@ export function Kapak() {
           </div>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1">
+      <div className="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1">
         <Durum />
         <p className="text-sm text-soluk">{saatYaz(CALISMA.acilis)} – {saatYaz(CALISMA.kapanis)}</p>
       </div>
